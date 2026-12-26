@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Mimo v2 — central pessoal do Kleiton</title>
+<style>
+:root{
+  --bg:#04080c;--bg2:#071018;--panel:rgba(10,22,32,.88);--line:rgba(94,234,212,.22);
+  --text:#eef7f3;--muted:#a7bfc9;--accent:#35d99a;--accent2:#e8b34b;--cyan:#38e1ff;
+  --danger:#ff8a8a;--glow:rgba(53,217,154,.45);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+  background:radial-gradient(900px 500px at 15% -10%,rgba(53,217,154,.14),transparent 60%),
+  radial-gradient(800px 500px at 90% 0%,rgba(232,179,75,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg));min-height:100vh;
+  padding:14px 14px calc(34px + env(safe-area-inset-bottom,0px));font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{letter-spacing:.02em}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{min-height:48px;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:8px}
+a{color:var(--cyan)}
+section[id]{scroll-margin-top:76px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;overflow-wrap:anywhere}
+.panel h2{margin:0 0 4px;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.panel h2 .gold{color:var(--accent2)}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.note{font-size:.9rem;color:var(--muted);line-height:1.6}
+.note b{color:var(--text)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+input[type=text],input[type=number],input[type=datetime-local],input[type=date],select,textarea{
+  background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{width:100%;resize:vertical}
+::placeholder{color:#7d99a6}
+label.f{display:block;font-size:.88rem;color:var(--muted);margin:12px 0 6px}
+.btn{background:linear-gradient(135deg,var(--accent),#1d9e72);color:#04120c;border:0;border-radius:12px;
+  padding:12px 18px;font-weight:800;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn.small{padding:9px 14px;min-height:44px;font-size:.92rem}
+.btn.danger-ghost{background:transparent;color:var(--danger);border:1px solid rgba(255,138,138,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:rgba(53,217,154,.07);border-radius:999px;padding:10px 16px;font-size:.92rem;min-height:44px;color:var(--text)}
+.chip:hover,.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;position:sticky;top:0;z-index:50;
+  padding:10px 8px;background:rgba(4,12,18,.94);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px)}
+nav.top a{border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--text);background:rgba(255,255,255,.03)}
+nav.top a:hover{border-color:var(--accent);color:var(--accent)}
+#backTop{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);background:rgba(4,18,12,.92);
+  color:var(--accent);font-size:1.25rem;font-weight:800;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.banner{display:none;border:1px solid rgba(255,138,138,.6);background:rgba(255,138,138,.1);border-radius:14px;padding:14px 16px;margin-bottom:14px;line-height:1.6}
+.banner.show{display:block}
+.core{position:relative;display:grid;place-items:center}
+.core svg{width:100%;height:100%;overflow:visible}
+.core .ring{transform-origin:50% 50%}
+.core .r1{animation:spin 26s linear infinite}.core .r2{animation:spinr 17s linear infinite}.core .r3{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.core .nucleus{animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.14);opacity:1}}
+body[data-state="listening"] .core .r2{animation-duration:4s}
+body[data-state="listening"] .core .nucleus{animation-duration:1s}
+body[data-state="speaking"] .core .nucleus{animation-duration:.55s}
+.wave{display:flex;gap:4px;align-items:center;height:30px;justify-content:center}
+.wave i{width:4px;height:6px;border-radius:3px;background:var(--accent);opacity:.45}
+body[data-state="speaking"] .wave i,body[data-state="listening"] .wave i{opacity:1;animation:waveb .7s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.08s}.wave i:nth-child(3){animation-delay:.16s}.wave i:nth-child(4){animation-delay:.24s}
+.wave i:nth-child(5){animation-delay:.32s}.wave i:nth-child(6){animation-delay:.4s}.wave i:nth-child(7){animation-delay:.48s}
+@keyframes waveb{from{height:6px}to{height:26px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:16px}
+.core-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.core-big{width:200px;height:200px;filter:drop-shadow(0 0 22px var(--glow))}
+.state-label{letter-spacing:.22em;font-size:.78rem;color:var(--muted);text-transform:uppercase}
+.state-label b{color:var(--accent)}
+.greeting{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:2px 0;line-height:1.15}
+.greeting span{color:var(--accent)}
+.clockrow{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.bigclock{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;letter-spacing:.03em}
+.bigclock small{font-size:1.05rem;color:var(--accent)}
+.bigdate{color:var(--muted)}
+.summary{color:#d6ece3;line-height:1.65;margin:10px 0 14px;max-width:70ch;overflow-wrap:anywhere}
+.micbig{width:100%;min-height:72px;font-size:1.15rem;border-radius:16px}
+.micbig.live{background:linear-gradient(135deg,#ff8a8a,#e06565);color:#1c0505}
+.cmdrow{display:flex;gap:9px;margin-top:12px}
+.cmdrow input{flex:1;font-size:1.02rem}
+.switchrow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(53,217,154,.05)}
+.switchrow .txt{flex:1}.switchrow .txt b{display:block}
+.switchrow .txt span{color:var(--muted);font-size:.88rem;line-height:1.5;display:block;margin-top:2px}
+.switch{position:relative;width:66px;height:44px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#16303f;border:1px solid var(--line);transition:.25s}
+.switch i::after{content:"";position:absolute;top:6px;left:5px;width:30px;height:30px;border-radius:50%;background:#7d99a6;transition:.25s}
+.switch input:checked+i{background:rgba(53,217,154,.3);border-color:var(--accent)}
+.switch input:checked+i::after{left:29px;background:var(--accent);box-shadow:0 0 12px var(--glow)}
+.switch input:focus-visible+i{outline:3px solid var(--accent2);outline-offset:2px}
+.helpbox{display:none;margin-top:12px;border:1px solid rgba(232,179,75,.55);background:rgba(232,179,75,.1);border-radius:14px;padding:14px 16px;line-height:1.6}
+.helpbox.show{display:block}
+.helpbox ol{margin:8px 0;padding-left:22px}
+.statusline{margin:12px 0 0;min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.chatlog{display:flex;flex-direction:column;gap:9px;max-height:340px;overflow:auto;padding-right:4px}
+.msg{max-width:90%;padding:10px 14px;border-radius:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.msg.mimo{align-self:flex-start;background:rgba(53,217,154,.1);border:1px solid rgba(53,217,154,.3);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:rgba(232,179,75,.13);border:1px solid rgba(232,179,75,.35);border-bottom-right-radius:4px}
+.msg small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+ul.clean{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.clean li{display:flex;align-items:center;gap:8px;border:1px solid rgba(94,234,212,.14);background:rgba(255,255,255,.025);border-radius:12px;padding:8px 10px;flex-wrap:wrap}
+ul.clean li .grow{flex:1;min-width:120px;word-break:break-word;overflow-wrap:anywhere}
+ul.clean li.done .grow{text-decoration:line-through;color:var(--muted)}
+.check{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--accent);font-size:1.05rem;padding:0}
+li.done .check{background:rgba(53,217,154,.18);border-color:var(--accent)}
+.xbtn{background:none;border:0;color:var(--muted);font-size:1.2rem;width:44px;height:44px;flex:none;border-radius:9px;padding:0}
+.xbtn:hover{color:var(--danger)}
+.editbtn{background:none;border:1px solid var(--line);color:var(--accent);border-radius:9px;min-height:44px;padding:6px 12px;flex:none}
+.empty{color:var(--muted)}
+.tag{font-size:.78rem;border:1px solid var(--line);color:var(--accent2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.timerbig{font-size:3rem;font-weight:800;text-align:center;letter-spacing:.06em;margin:6px 0}
+.tbar{height:9px;border-radius:99px;background:#102634;overflow:hidden;margin:10px 0 14px}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s linear}
+.counters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.counter{border:1px solid var(--line);border-radius:14px;padding:10px 16px;background:rgba(255,255,255,.03);min-width:128px;overflow-wrap:anywhere}
+.counter b{display:block;font-size:1.5rem;color:var(--accent)}
+.counter span{color:var(--muted);font-size:.85rem}
+.job{border:1px solid rgba(94,234,212,.16);background:rgba(255,255,255,.025);border-radius:14px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere;word-break:break-word}
+.job h3{margin:0 0 4px;font-size:1.05rem}
+.job .meta{color:var(--muted);font-size:.92rem;line-height:1.6}
+.st{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 11px;border:1px solid var(--line)}
+.st-enviada{color:var(--cyan)}.st-aguardando{color:var(--accent2)}.st-entrevista{color:var(--accent)}
+.st-recusada{color:var(--danger)}.st-pendente{color:#d9b8ff}
+.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.sc{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--text);border:1px solid var(--line);
+  border-radius:15px;padding:16px;background:rgba(255,255,255,.03);min-height:92px}
+.sc:hover{border-color:var(--accent)}
+.sc b{font-size:1rem}.sc span{color:var(--muted);font-size:.85rem;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two h3{margin:0 0 8px;color:var(--accent)}
+.two ul{margin:0;padding-left:20px;line-height:1.7;color:#d6ece3}
+table.cmds{width:100%;border-collapse:collapse;line-height:1.55}
+table.cmds td{border-top:1px solid rgba(94,234,212,.14);padding:9px 8px;vertical-align:top}
+table.cmds td:first-child{color:var(--accent2);white-space:nowrap;width:1%}
+.importwrap{position:relative;display:inline-flex}
+.importwrap input[type=file]{position:absolute;left:0;top:0;width:44px;height:44px;opacity:0;margin:0}
+.importwrap input[type=file]:focus-visible+label{outline:3px solid var(--accent2);outline-offset:2px}
+@media(max-width:980px) and (min-width:761px){
+  .hero{grid-template-columns:220px 1fr}.core-big{width:150px;height:150px}
+  .c4{grid-column:span 6}.c8{grid-column:span 12}.c6{grid-column:span 6}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:10px}
+  .core-panel{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:10px 14px}
+  .core-big{width:92px;height:92px}
+  .wave{display:none}
+  .core-panel .note{flex-basis:100%;margin:0!important}
+  .c4,.c6,.c8{grid-column:span 12}
+  .greeting{font-size:1.45rem}.bigclock{font-size:1.9rem}
+  .summary{font-size:.94rem;line-height:1.5;margin:6px 0 10px}
+  .micbig{min-height:64px}
+  #voiceSelect{flex-basis:100%!important;width:100%}
+.voicehelp{margin-top:10px;border:1px solid rgba(94,234,212,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.025)}
+.voicehelp summary{cursor:pointer;font-weight:800;color:var(--accent2);min-height:44px;display:flex;align-items:center}
+.voicehelp ol{margin:6px 0 4px;padding-left:22px;line-height:1.65;color:#d6ece3}
+.voicehelp p{margin:8px 0 2px;line-height:1.6;color:var(--muted)}
+}
+@media(max-width:560px){body{padding:10px 10px calc(84px + env(safe-area-inset-bottom,0px))}section[id]{scroll-margin-top:84px}.cmdrow{flex-wrap:wrap}.cmdrow input{flex-basis:100%}
+  table.cmds td:first-child{white-space:normal}.two{grid-template-columns:1fr}.msg{max-width:96%}
+  nav.top{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav.top a{padding:8px 12px;white-space:nowrap;flex:none}}
+@media(orientation:landscape) and (max-height:520px){
+  .hero{grid-template-columns:180px 1fr}.core-big{width:110px;height:110px}.wave{display:none}
+  .micbig{min-height:56px}.summary{margin:4px 0 8px}}
+</style>
+</head>
+<body data-state="idle">
+<div class="wrap">
+  <nav class="top" aria-label="Seções do Mimo">
+    <a href="#inicio">Início</a><a href="#vagas">Vagas</a><a href="#tarefas">Meu dia</a>
+    <a href="#whatsapp">WhatsApp</a><a href="#ajuda">Ajuda</a><a href="#limites">Limites honestos</a>
+  </nav>
+  <div class="banner" id="saveWarning" role="alert"></div>
+  <div class="banner" id="loadWarning" role="alert"></div>
+
+  <section class="hero" id="inicio">
+    <div class="panel core-panel">
+      <div class="core core-big" aria-hidden="true"><svg viewBox="0 0 200 200">
+        <circle class="ring r1" cx="100" cy="100" r="94" fill="none" stroke="#35d99a" stroke-width="2.5" stroke-dasharray="70 26 18 26" opacity=".8"/>
+        <circle class="ring r2" cx="100" cy="100" r="78" fill="none" stroke="#e8b34b" stroke-width="2" stroke-dasharray="8 12" opacity=".75"/>
+        <circle class="ring r3" cx="100" cy="100" r="62" fill="none" stroke="#38e1ff" stroke-width="3.5" stroke-dasharray="120 270" stroke-linecap="round" opacity=".9"/>
+        <circle class="ring r2" cx="100" cy="100" r="48" fill="none" stroke="#35d99a" stroke-width="2" stroke-dasharray="30 14" opacity=".8"/>
+        <circle class="nucleus" cx="100" cy="100" r="30" fill="#35d99a" opacity=".92"/>
+        <circle cx="100" cy="100" r="17" fill="#eafff5"/><circle cx="100" cy="100" r="8" fill="#e8b34b"/></svg></div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="state-label">Estado · <b id="stateLabel">em repouso</b></div>
+      <p class="note" style="margin:4px 0 0">Central pessoal <b>offline, neste aparelho</b>.<br>
+      “Ei, Mimo” / “Mimo, ok” só com esta página <b>aberta</b> e a escuta ligada.</p>
+    </div>
+
+    <div class="panel">
+      <h1 class="greeting" id="greeting">Fala, <span>Kleiton</span>.</h1>
+      <div class="clockrow"><div class="bigclock"><span id="bigClock">--:--</span><small id="bigSec"></small></div>
+      <div class="bigdate" id="bigDate"></div></div>
+      <button class="btn micbig" id="micBtn" type="button" aria-label="Toque para falar um comando">🎙 Toque para falar</button>
+      <p class="summary" id="summaryText">Montando seu resumo…</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="stopMic" type="button" style="flex:1">Parar de ouvir</button>
+        <button class="btn ghost" id="testMic" type="button" style="flex:1">Testar microfone</button>
+        <button class="btn ghost" id="stopSpeak" type="button" style="flex:1">Parar de falar</button>
+      </div>
+      <p class="note statusline" id="micState" role="status" aria-live="polite">Nada é escutado até você tocar no botão do microfone.</p>
+      <div class="helpbox" id="micHelp" role="alert">
+        <b id="micHelpTitle">Algo travou no microfone</b>
+        <p id="micHelpText" style="margin:6px 0"></p>
+        <ol id="micHelpSteps"></ol>
+        <button class="btn small" id="micRetry" type="button">Tentar de novo</button>
+      </div>
+
+      <form class="cmdrow" id="cmdForm">
+        <input type="text" id="cmdInput" autocomplete="off" maxlength="300"
+          placeholder="Ou digite: resumo do dia, adiciona tarefa…, timer de 25 minutos"
+          aria-label="Comando escrito para o Mimo (funciona igual ao de voz)">
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+      <div class="chips" role="group" aria-label="Comandos rápidos">
+        <button class="chip" type="button" data-cmd="resumo do dia">Resumo do dia</button>
+        <button class="chip" type="button" data-cmd="como está o clima">Clima em São José dos Pinhais</button>
+        <button class="chip" type="button" data-cmd="minhas candidaturas">Minhas candidaturas</button>
+        <button class="chip" type="button" data-cmd="quais são minhas tarefas">Minhas tarefas</button>
+        <button class="chip" type="button" data-cmd="timer de 25 minutos">Foco 25 min</button>
+        <button class="chip" type="button" data-cmd="ajuda">Ajuda</button>
+      </div>
+
+      <div class="switchrow">
+        <div class="txt"><b>Escuta de ativação “Ei, Mimo” / “Mimo, ok”</b>
+          <span>Opcional. Só funciona com esta página aberta na tela — página web não escuta em segundo plano nem acorda com o app fechado. Se o microfone for negado, a escuta desliga sozinha (sem ficar tentando em loop). Depois de falar “Ei, Mimo” sozinho, você tem uns 15 segundos pra falar o comando.</span></div>
+        <label class="switch"><input type="checkbox" id="wakeToggle" aria-label="Ligar escuta de ativação Ei Mimo"><i></i></label>
+      </div>
+
+      <label class="f" for="voiceSelect">Voz falada (pt deste aparelho — prefiro natural, Google, pt-BR e masculina)</label>
+      <div class="row">
+        <select id="voiceSelect" style="flex:1" aria-label="Escolher a voz falada"></select>
+        <button class="btn ghost" id="testVoice" type="button">Ouvir amostra</button>
+        <button class="btn ghost" id="voiceToggle" type="button" aria-pressed="true">🔊 Voz ligada</button>
+      </div>
+      <p class="note" id="voiceNote" style="margin:8px 0 0">Carregando as vozes do aparelho… A naturalidade depende da voz instalada nele; eu ajusto ritmo, tom e pausas, mas não crio uma voz humana nova.</p>
+      <details class="voicehelp" id="voiceHelp">
+        <summary>Se soar robô: baixar a voz do Google de alta qualidade</summary>
+        <ol>
+          <li>No Android, abra <b>Configurações</b>. No POCO/Xiaomi, o caminho costuma ser <b>Configurações adicionais → Idiomas e entrada → Saída de texto para voz</b>. Em outros Androids, procure por <b>Acessibilidade → Saída de texto para voz</b> ou pesquise “texto para voz” nas Configurações.</li>
+          <li>Em <b>Mecanismo preferido</b>, escolha <b>Serviços de voz do Google</b> (ou Síntese de voz do Google), se aparecer.</li>
+          <li>Toque na <b>engrenagem</b> ao lado dele → <b>Instalar dados de voz</b> → <b>Português (Brasil)</b>.</li>
+          <li>Baixe a voz <b>de alta qualidade</b>, se o aparelho oferecer essa opção. Se não oferecer, baixe a voz pt-BR disponível.</li>
+          <li>Volte aqui, reabra a página, escolha a voz nova na lista e toque em <b>Ouvir amostra</b> para comparar.</li>
+        </ol>
+        <p>Sendo honesto: ritmo calmo, tom grave e pausas ajudam, mas voz de vídeo com narração profissional costuma ser voz paga ou gravada. Sem custo, o melhor resultado é usar a melhor voz pt-BR instalada no seu celular.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel c8" id="conversa">
+      <h2>Conversa <span class="gold">· comandos</span></h2>
+      <p class="sub">Tudo que dá pra falar, dá pra digitar — mesmos comandos. Digite “ajuda” pra ver a lista.</p>
+      <div class="chatlog" id="chatLog" aria-live="polite"></div>
+    </section>
+
+    <section class="panel c4" id="clima">
+      <h2>Clima <span class="gold">· São José dos Pinhais</span></h2>
+      <p class="sub">Sendo honesto: o Mimo é offline e <b>não tem dado de clima ao vivo</b> — não vou fingir uma temperatura. Toque no atalho pra ver a previsão de verdade (abre fora, precisa de internet):</p>
+      <div class="row">
+        <a class="btn ghost" target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/search?q=clima+S%C3%A3o+Jos%C3%A9+dos+Pinhais+PR">Clima agora em São José dos Pinhais (Google)</a>
+      </div>
+      <p class="note" style="margin-top:12px">Quem traz o clima no resumo das 9h é o Creitin, com internet. Aqui fica o atalho rápido.</p>
+    </section>
+
+    <section class="panel c12" id="vagas">
+      <h2>Painel de vagas <span class="gold">· candidaturas</span></h2>
+      <p class="sub">Seu controle manual, salvo neste aparelho. O Mimo <b>não busca vagas sozinho, não envia candidatura e não responde recrutador</b> — isso é com o Creitin, sempre com a sua aprovação. Aqui você acompanha e edita.</p>
+      <div class="counters" id="jobCounters"></div>
+      <div class="chips" id="jobFilters" aria-label="Filtrar candidaturas por status"></div>
+      <div id="jobList" style="margin-top:14px"></div>
+
+      <h3 id="jobFormTitle" style="margin:20px 0 0">Adicionar candidatura</h3>
+      <form id="jobForm">
+        <div class="row">
+          <div style="flex:1;min-width:180px"><label class="f" for="jobCompany">Empresa</label>
+            <input type="text" id="jobCompany" maxlength="120" style="width:100%" placeholder="Ex.: iFood"></div>
+          <div style="flex:2;min-width:200px"><label class="f" for="jobRole">Cargo</label>
+            <input type="text" id="jobRole" maxlength="160" style="width:100%" placeholder="Ex.: Analista de BI Jr" required></div>
+          <div style="flex:1;min-width:150px"><label class="f" for="jobPlace">Local / modalidade</label>
+            <input type="text" id="jobPlace" maxlength="120" style="width:100%" placeholder="Remoto, Curitiba…"></div>
+        </div>
+        <div class="row">
+          <div style="flex:1;min-width:160px"><label class="f" for="jobStatus">Status</label>
+            <select id="jobStatus" style="width:100%">
+              <option value="enviada">Enviada</option><option value="aguardando">Aguardando</option>
+              <option value="entrevista">Entrevista</option><option value="recusada">Recusada</option>
+              <option value="pendente">Pendente</option>
+            </select></div>
+          <div style="flex:1;min-width:160px"><label class="f" for="jobDate">Data</label>
+            <input type="date" id="jobDate" style="width:100%"></div>
+          <div style="flex:2;min-width:200px"><label class="f" for="jobNext">Próxima ação</label>
+            <input type="text" id="jobNext" maxlength="200" style="width:100%" placeholder="Ex.: aguardar retorno, gravar entrevista…"></div>
+        </div>
+        <p class="note" id="jobFormState" role="status" style="margin-top:10px"></p>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" type="submit" id="jobSubmit">Adicionar</button>
+          <button class="btn ghost" type="button" id="jobCancelEdit" style="display:none">Cancelar edição</button>
+        </div>
+      </form>
+
+      <h3 style="margin:22px 0 0">Atalhos externos (abrem fora, nas suas contas)</h3>
+      <div class="scgrid">
+        <a class="sc" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/"><b>LinkedIn Vagas</b><span>Buscar e acompanhar candidaturas</span></a>
+        <a class="sc" target="_blank" rel="noopener noreferrer" href="https://portal.gupy.io/"><b>Gupy</b><span>Portal do candidato</span></a>
+        <a class="sc" target="_blank" rel="noopener noreferrer" href="https://www.99freelas.com.br/"><b>99Freelas</b><span>Projetos e propostas</span></a>
+        <a class="sc" target="_blank" rel="noopener noreferrer" href="https://www.workana.com/pt"><b>Workana</b><span>Projetos freelancer</span></a>
+      </div>
+    </section>
+
+    <section class="panel c4" id="tarefas">
+      <h2>Tarefas <span class="gold" id="taskCount"></span></h2>
+      <p class="sub">Ou fala “adiciona tarefa…”.</p>
+      <form class="row" id="taskForm"><input type="text" id="taskInput" maxlength="300" placeholder="Nova tarefa…" style="flex:1" aria-label="Nova tarefa"><button class="btn" type="submit" aria-label="Adicionar tarefa">+</button></form>
+      <ul class="clean" id="taskList"></ul>
+    </section>
+
+    <section class="panel c4" id="habitos">
+      <h2>Hábitos <span class="gold">· hoje</span></h2>
+      <p class="sub">Marque o que já fez hoje. Amanhã recomeça.</p>
+      <form class="row" id="habitForm"><input type="text" id="habitInput" maxlength="200" placeholder="Novo hábito…" style="flex:1" aria-label="Novo hábito"><button class="btn" type="submit" aria-label="Adicionar hábito">+</button></form>
+      <ul class="clean" id="habitList"></ul>
+    </section>
+
+    <section class="panel c4" id="lembretes">
+      <h2>Lembretes</h2>
+      <p class="sub">Disparam com esta página aberta. Ou fala “me lembra às 15h de…” / “me lembra amanhã às 3 da tarde de…”.</p>
+      <form id="remForm">
+        <input type="text" id="remText" maxlength="300" style="width:100%" placeholder="Lembrar do quê?" aria-label="Texto do lembrete">
+        <div class="row" style="margin-top:9px"><input type="datetime-local" id="remWhen" style="flex:1" aria-label="Data e hora do lembrete"><button class="btn" type="submit">Agendar</button></div>
+        <p class="note" id="remFormState" role="status" style="margin-top:8px"></p>
+      </form>
+      <ul class="clean" id="remList"></ul>
+    </section>
+
+    <section class="panel c4" id="notas">
+      <h2>Notas <span class="gold">· memória</span></h2>
+      <p class="sub">Fala “lembra que…” ou “anota: …” e eu guardo neste aparelho.</p>
+      <form class="row" id="noteForm"><input type="text" id="noteInput" maxlength="500" placeholder="Nova nota…" style="flex:1" aria-label="Nova nota"><button class="btn" type="submit" aria-label="Adicionar nota">+</button></form>
+      <ul class="clean" id="noteList"></ul>
+    </section>
+
+    <section class="panel c4" id="timer">
+      <h2>Timer <span class="gold">· foco</span></h2>
+      <p class="sub">Ou fala “timer de 25 minutos”, “timer de 1 hora e 30”, “timer de 90 segundos”. Aviso em voz alta no fim (se a voz estiver ligada), com a página aberta. Máximo de 600 minutos.</p>
+      <div class="timerbig" id="timerDisplay">25:00</div>
+      <div class="tbar"><i id="timerBar"></i></div>
+      <div class="chips" style="justify-content:center;margin:0 0 12px">
+        <button class="chip" type="button" data-min="5">5 min</button><button class="chip" type="button" data-min="10">10 min</button>
+        <button class="chip" type="button" data-min="25">25 min</button><button class="chip" type="button" data-min="50">50 min</button>
+      </div>
+      <div class="row">
+        <input type="number" id="timerMin" min="1" max="600" value="25" style="width:96px" aria-label="Minutos do timer (de 1 a 600)">
+        <button class="btn" id="timerStart" type="button">Iniciar</button>
+        <button class="btn ghost" id="timerReset" type="button">Zerar</button>
+      </div>
+      <p class="note" id="timerState" role="status" style="margin-top:8px"></p>
+    </section>
+
+    <section class="panel c4" id="whatsapp">
+      <h2>WhatsApp <span class="gold">· rascunho</span></h2>
+      <p class="sub">Eu monto o texto e gero o link. <b>Quem envia é você</b> — o Mimo não manda nada sozinho.</p>
+      <label class="f" for="waMsg">Mensagem</label>
+      <textarea id="waMsg" rows="4" maxlength="2000" placeholder="Escreva ou dite: “manda WhatsApp dizendo que já estou a caminho”"></textarea>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" id="waOpen" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=">Abrir no WhatsApp p/ rever</a>
+        <button class="btn ghost" id="waCopy" type="button">Copiar texto</button>
+      </div>
+      <p class="note" id="waState" role="status" style="margin-top:10px">O link abre o WhatsApp sem número: você escolhe o contato, revisa e toca em enviar.</p>
+    </section>
+
+    <section class="panel c12" id="ajuda">
+      <h2>Ajuda <span class="gold">· comandos de voz e texto</span></h2>
+      <p class="sub">Fale tocando no microfone (ou com a escuta ligada: “Ei, Mimo, …”) ou digite igualzinho no campo de comando.</p>
+      <table class="cmds">
+        <tr><td>“resumo do dia”</td><td>Data, tarefas de hoje, lembretes, candidaturas aguardando e a próxima ação.</td></tr>
+        <tr><td>“como está o clima”</td><td>Atalho honesto pro clima de São José dos Pinhais (sem dado ao vivo offline).</td></tr>
+        <tr><td>“adiciona tarefa comprar pão”</td><td>Cria tarefa — mesmo se o texto falar de candidatura, vaga ou clima. “quais são minhas tarefas” lista; “conclui tarefa pão” marca como feita.</td></tr>
+        <tr><td>“adiciona hábito estudar”</td><td>Cria hábito. “fiz o hábito estudar” marca o de hoje.</td></tr>
+        <tr><td>“me lembra às 15h de ligar”</td><td>Cria lembrete pra hoje às 15h (se já passou, pra amanhã). Aceita “amanhã”, “3 da tarde”, “8 da noite”. “meus lembretes” lista.</td></tr>
+        <tr><td>“lembra que meu café é sem açúcar”</td><td>Guarda na memória deste aparelho. “o que você lembra” mostra tudo.</td></tr>
+        <tr><td>“anota: ideia de produto”</td><td>Nota rápida. “minhas notas” lista.</td></tr>
+        <tr><td>“timer de 25 minutos”</td><td>Inicia o timer (aceita “1 hora e 30”, “1h30”, “1,5 horas”, “90 segundos”; máximo 600 minutos). “quanto tempo falta pro timer” responde; “para o timer” cancela.</td></tr>
+        <tr><td>“minhas candidaturas”</td><td>Resumo do painel de vagas e quantas foram enviadas nesta semana.</td></tr>
+        <tr><td>“manda WhatsApp dizendo oi”</td><td>Monta o rascunho e o link; você revisa e envia.</td></tr>
+        <tr><td>“que horas são” · “que dia é hoje”</td><td>Hora e data do aparelho.</td></tr>
+        <tr><td>“para de falar” · “ajuda” · “limites”</td><td>Silencia a voz, mostra esta lista, mostra os limites honestos.</td></tr>
+      </table>
+    </section>
+
+    <section class="panel c12" id="limites">
+      <h2>Limites honestos</h2>
+      <p class="sub">Sem promessa falsa, Kleiton. O Mimo é uma <b>central pessoal offline neste aparelho</b>. Ele <b>não substitui o Muse/Creitin</b> e <b>não contorna limite de uso</b> de nada.</p>
+      <div class="two">
+        <div><h3>✅ Faz sozinho, neste aparelho</h3><ul>
+          <li>Resumo do dia com suas tarefas, lembretes e candidaturas salvas aqui</li>
+          <li>Tarefas, hábitos, lembretes, notas e “lembra que…” (salvos no aparelho)</li>
+          <li>Timer de foco com aviso em voz alta (página aberta, se a voz estiver ligada)</li>
+          <li>Painel de vagas pra você acompanhar status e próxima ação</li>
+          <li>Rascunho de WhatsApp com link — você revisa e envia</li>
+          <li>Comandos por voz (se o navegador/aparelho deixar) e por texto, sempre</li>
+          <li>Backup dos seus dados em arquivo (exportar/importar abaixo)</li>
+        </ul></div>
+        <div><h3>🤝 Precisa do Creitin / Muse</h3><ul>
+          <li>Buscar vagas novas e avaliar se combinam com você</li>
+          <li>Enviar candidatura — sempre com a sua aprovação antes</li>
+          <li>Responder recrutador, e-mail ou mensagem de plataforma</li>
+          <li>Clima ao vivo, notícias e qualquer dado da internet</li>
+          <li>Criar produto, planilha, post ou qualquer coisa nova</li>
+          <li>Conversar de verdade, com memória entre aparelhos</li>
+        </ul></div>
+      </div>
+      <p class="note" style="margin-top:14px"><b>Voz, sem ilusão:</b> página web <b>não escuta em segundo plano</b> e <b>não acorda com o app fechado</b>. “Ei, Mimo” / “Mimo, ok” só funciona com esta página aberta na tela e a escuta ligada. No Chrome, o reconhecimento de voz pode precisar de internet e o <b>áudio da sua fala pode ser enviado ao serviço de voz do Chrome</b> pra virar texto; se cair, os comandos por texto continuam funcionando. A voz falada depende das vozes instaladas no aparelho — ritmo e tom eu ajusto, voz humana nova eu não invento.</p>
+      <p class="note"><b>Seus dados salvos</b> (tarefas, vagas, notas, lembretes) ficam <b>neste aparelho, neste navegador</b> — o Mimo não manda esses dados pra servidor nenhum. O que pode sair do aparelho é só o áudio do reconhecimento de voz do Chrome, como explicado acima. Se limpar os dados do navegador, os dados salvos somem — por isso o backup abaixo.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="exportBtn" type="button">⬇ Exportar backup</button>
+        <span class="importwrap">
+          <input type="file" id="importFile" accept="application/json,.json" aria-label="Importar backup do Mimo (substitui os dados atuais, com confirmação)">
+          <label class="btn ghost" for="importFile" style="cursor:pointer">⬆ Importar backup</label>
+        </span>
+        <button class="btn ghost" id="restoreJobsBtn" type="button">Restaurar candidaturas iniciais</button>
+        <button class="btn danger-ghost" id="wipeBtn" type="button">Apagar todos os dados daqui</button>
+      </div>
+      <p class="note" id="backupState" role="status" style="margin-top:10px">Importar backup pede confirmação antes e substitui os dados atuais deste aparelho. “Apagar todos os dados” esvazia tudo de verdade; as candidaturas iniciais só voltam se você tocar em “Restaurar candidaturas iniciais”.</p>
+    </section>
+  </div>
+
+  <footer class="note" style="text-align:center;margin-top:6px">
+    Mimo v2 · feito pro Kleiton, em São José dos Pinhais/PR · custo zero, sem assinatura, sem servidor.<br>
+    Tarefas, vagas, notas e memória vivem neste aparelho. O Creitin continua sendo seu assistente de verdade.
+  </footer>
+</div>
+<button id="backTop" type="button" aria-label="Voltar ao topo">↑</button>
+<script>
+"use strict";
+/* ================= TESTABLE-START (lógica pura, sem DOM) ================= */
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();}
+var JOB_STATUSES=["enviada","aguardando","entrevista","recusada","pendente"];
+function tokenize(raw){
+  return String(raw||"").trim().split(/\s+/).filter(Boolean).map(function(w){
+    var n=w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/^[.,!?;:"'()\[\]]+|[.,!?;:"'()\[\]]+$/g,"");
+    return{raw:w,n:n};
+  });
+}
+function stripWakeTokens(tokens){
+  if(tokens.length>2&&((tokens[0].n==="ei"&&tokens[1].n==="mimo")||
+     (tokens[0].n==="mimo"&&tokens[1].n==="ok")||(tokens[0].n==="ok"&&tokens[1].n==="mimo")))
+    return tokens.slice(2);
+  if(tokens.length>1&&tokens[0].n==="mimo")return tokens.slice(1);
+  return tokens;
+}
+function origFrom(tokens,i){
+  return tokens.slice(i).map(function(x){return x.raw;}).join(" ").replace(/[.!?;]+$/,"").trim();
+}
+function startsWith(tokens,words){
+  if(tokens.length<words.length)return false;
+  for(var i=0;i<words.length;i++)if(tokens[i].n!==words[i])return false;
+  return true;
+}
+function formatDurationLabel(sec){
+  sec=Math.round(sec);
+  if(sec<60)return sec+(sec===1?" segundo":" segundos");
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60,parts=[];
+  if(h)parts.push(h+(h===1?" hora":" horas"));
+  if(m&&s===30)parts.push(m+(m===1?" minuto e meio":" minutos e meio"));
+  else{
+    if(m)parts.push(m+(m===1?" minuto":" minutos"));
+    if(s)parts.push(s+(s===1?" segundo":" segundos"));
+  }
+  if(!h&&m===1&&s===30)return "1 minuto e meio";
+  return parts.join(" e ");
+}
+function parseReminder(tokens){
+  var prefixes=[["me","lembra"],["lembra","me"],["cria","lembrete"],["adiciona","lembrete"],
+    ["novo","lembrete"],["cria","um","lembrete"],["adiciona","um","lembrete"],["lembra"]];
+  var start=-1;
+  for(var p=0;p<prefixes.length;p++)if(startsWith(tokens,prefixes[p])){start=prefixes[p].length;break;}
+  if(start<0)return null;
+  if(tokens[start]&&tokens[start].n==="que")return null; /* "lembra que" é memória */
+  var rest=tokens.slice(start),dayOffset=0,period="",i;
+  rest=rest.filter(function(x){if(x.n==="amanha"){dayOffset=1;return false;}return true;});
+  for(i=0;i<rest.length-1;i++){
+    if((rest[i].n==="da"||rest[i].n==="de"||rest[i].n==="a")&&
+       ["tarde","noite","manha","madrugada"].indexOf(rest[i+1].n)>=0){
+      period=rest[i+1].n;rest.splice(i,2);break;
+    }
+  }
+  var hour=null,minute=0,timeIdx=-1,timeLen=1,m;
+  for(i=0;i<rest.length;i++){
+    var n=rest[i].n;
+    if((m=n.match(/^(\d{1,3})h(\d{1,3})?(?:min)?$/))){hour=+m[1];minute=m[2]?+m[2]:0;timeIdx=i;break;}
+    if((m=n.match(/^(\d{1,3}):(\d{1,3})$/))){hour=+m[1];minute=+m[2];timeIdx=i;break;}
+    if((m=n.match(/^(\d{1,3})$/))){
+      var next=rest[i+1]?rest[i+1].n:"",prev=rest[i-1]?rest[i-1].n:"";
+      if(["horas","hora","h"].indexOf(next)>=0){hour=+m[1];timeIdx=i;timeLen=2;
+        if(rest[i+2]&&rest[i+2].n==="e"&&rest[i+3]&&/^\d{1,3}$/.test(rest[i+3].n)){
+          minute=+rest[i+3].n;timeLen=4;}
+        break;}
+      if(prev==="as"||prev==="a"||period){hour=+m[1];timeIdx=i;break;}
+    }
+  }
+  if(hour===null)return{type:"reminder-invalid",reason:"sem-hora",
+    message:"Pra criar o lembrete eu preciso da hora, Kleiton. Fala tipo: “me lembra amanhã às 15h de ligar” ou “me lembra às 3 da tarde de ligar”."};
+  if(hour>23||minute>59)return{type:"reminder-invalid",reason:"hora-invalida",hour:hour,minute:minute,
+    message:"Essa hora não existe, Kleiton: "+hour+"h"+(minute<10?"0":"")+minute+". Hora vai de 0 a 23 e minuto de 0 a 59. Não criei o lembrete — fala de novo com uma hora válida, tipo 15h ou 3 da tarde."};
+  var argTokens=rest.slice();
+  argTokens.splice(timeIdx,timeLen);
+  if(timeIdx>0&&(argTokens[timeIdx-1].n==="as"||argTokens[timeIdx-1].n==="a"))argTokens.splice(timeIdx-1,1);
+  while(argTokens.length&&["de","para","pra"].indexOf(argTokens[0].n)>=0)argTokens.shift();
+  var arg=origFrom(argTokens,0);
+  if(!arg)return{type:"reminder-invalid",reason:"sem-texto",
+    message:"Faltou dizer do que eu te lembro, Kleiton. Fala tipo: “me lembra às 15h de ligar”."};
+  var h=hour;
+  if(period==="tarde"&&h<12)h+=12;
+  if(period==="noite"){if(h===12)h=0;else if(h<12)h+=12;}
+  if(period==="madrugada"&&h===12)h=0;
+  return{type:"reminder-add",hour:h,minute:minute,dayOffset:dayOffset,arg:arg};
+}
+function parseTimerIntent(t){
+  if(!/\btimer\b/.test(t))return null;
+  if(/(quanto|quantos).*(falta|faltam|resta|restam)|tempo falta/.test(t))return{type:"timer-remaining"};
+  if(/\b(para|parar|cancela|cancelar|encerra|desliga)\b[^.]*\btimer\b/.test(t))return{type:"timer-stop"};
+  if(/\bnao\b/.test(t))return{type:"timer-negated"};
+  var m,sec=null;
+  if(/meia hora/.test(t))sec=1800;
+  else if((m=t.match(/(\d+(?:[.,]\d+)?)\s*h\s*(\d{1,3})\s*(?:min|minutos|minuto)?\b/)))
+    sec=parseFloat(m[1].replace(",","."))*3600+(+m[2])*60;
+  else if((m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:horas|hora|h)\s+e\s+(\d{1,3})\s*(?:minutos|minuto|min)?\b/)))
+    sec=parseFloat(m[1].replace(",","."))*3600+(+m[2])*60;
+  else if((m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:horas|hora|h)\b/)))
+    sec=parseFloat(m[1].replace(",","."))*3600;
+  else if((m=t.match(/(\d+)\s*(?:minutos|minuto|min)\s+e\s+(\d+)\s*(?:segundos|segundo|seg)\b/)))
+    sec=(+m[1])*60+(+m[2]);
+  else if((m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:minutos|minuto|min)\b/)))
+    sec=parseFloat(m[1].replace(",","."))*60;
+  else if((m=t.match(/(\d+)\s*(?:segundos|segundo|seg)\b/)))sec=+m[1];
+  else if((m=t.match(/timer\s+(?:de\s+)?(\d+)$/)))sec=(+m[1])*60;
+  if(sec===null)return{type:"timer-invalid",reason:"sem-duracao",
+    message:"De quanto tempo é o timer, Kleiton? Fala tipo: “timer de 25 minutos”, “timer de 1 hora e 30” ou “timer de 90 segundos”."};
+  sec=Math.round(sec);
+  if(sec<=0)return{type:"timer-invalid",reason:"zero",
+    message:"Timer de zero não dá, Kleiton. Fala um tempo maior que zero, tipo “timer de 5 minutos”."};
+  if(sec>600*60)return{type:"timer-invalid",reason:"teto",seconds:sec,
+    message:"Esse timer passa do meu teto de 600 minutos (10 horas), Kleiton. Não iniciei. Fala um tempo até 600 minutos."};
+  return{type:"timer",seconds:sec,label:formatDurationLabel(sec)};
+}
+function parseIntent(raw){
+  var original=String(raw||"").trim();
+  var tokens=stripWakeTokens(tokenize(original));
+  var t=tokens.map(function(x){return x.n;}).join(" ");
+  if(!t)return{type:"unknown",arg:""};
+  /* 1) comandos exatos curtos */
+  if(/^(ajuda|o que voce faz|comandos|lista de comandos|me ajuda)$/.test(t))return{type:"help"};
+  if(/^(limites|limites honestos|o que voce nao faz)$/.test(t))return{type:"limits"};
+  if(/^(para de falar|silencio|cala a boca|para)$/.test(t))return{type:"stop-speak"};
+  if(/^(oi|ola|e ai|fala mimo|bom dia|boa tarde|boa noite)$/.test(t))return{type:"greet"};
+  /* 2) comandos COM CONTEÚDO antes das palavras-chave genéricas:
+        o texto guardado pode falar de vaga, clima, resumo etc. sem desviar */
+  var i;
+  if(t.indexOf("whatsapp")>=0||t.indexOf("whats app")>=0){
+    for(i=0;i<tokens.length;i++)
+      if(tokens[i].n==="dizendo"||tokens[i].n==="falando")
+        return{type:"whatsapp",arg:origFrom(tokens,i+1)};
+    for(i=0;i<tokens.length;i++)
+      if(tokens[i].n==="whatsapp"||(tokens[i].n==="whats"&&tokens[i+1]&&tokens[i+1].n==="app")){
+        var j=i+(tokens[i].n==="whats"?2:1);
+        while(tokens[j]&&["mensagem","com","a","dizendo","falando"].indexOf(tokens[j].n)>=0)j++;
+        return{type:"whatsapp",arg:origFrom(tokens,j)};
+      }
+    return{type:"whatsapp",arg:""};
+  }
+  if(startsWith(tokens,["lembra","que"])&&tokens.length>2)
+    return{type:"memory-add",arg:origFrom(tokens,2)};
+  var rem=parseReminder(tokens);
+  if(rem)return rem;
+  if((startsWith(tokens,["adiciona","tarefa"])||startsWith(tokens,["cria","tarefa"])||
+      startsWith(tokens,["nova","tarefa"])||startsWith(tokens,["coloca","tarefa"])||
+      startsWith(tokens,["adiciona","uma","tarefa"]))&&tokens.length>2)
+    return{type:"task-add",arg:origFrom(tokens,tokens[1].n==="uma"?3:2)};
+  if((tokens[0].n==="conclui"||tokens[0].n==="concluir"||tokens[0].n==="marca"||
+      tokens[0].n==="feita"||tokens[0].n==="terminei")){
+    var ti=tokens[1]&&tokens[1].n==="a"?2:1;
+    if(tokens[ti]&&tokens[ti].n==="tarefa"&&tokens.length>ti+1)
+      return{type:"task-done",arg:origFrom(tokens,ti+1)};
+  }
+  if((startsWith(tokens,["adiciona","habito"])||startsWith(tokens,["cria","habito"])||
+      startsWith(tokens,["novo","habito"])||startsWith(tokens,["adiciona","um","habito"]))&&tokens.length>2)
+    return{type:"habit-add",arg:origFrom(tokens,tokens[1].n==="um"?3:2)};
+  if(tokens[0].n==="fiz"||tokens[0].n==="marca"||tokens[0].n==="conclui"){
+    var hi=tokens[1]&&tokens[1].n==="o"?2:1;
+    if(tokens[hi]&&tokens[hi].n==="habito"&&tokens.length>hi+1)
+      return{type:"habit-done",arg:origFrom(tokens,hi+1)};
+  }
+  if(tokens[0].n==="anota"&&tokens.length>1)return{type:"note-add",arg:origFrom(tokens,1)};
+  if((startsWith(tokens,["adiciona","nota"])||startsWith(tokens,["nova","nota"])||
+      startsWith(tokens,["adiciona","uma","nota"]))&&tokens.length>2)
+    return{type:"note-add",arg:origFrom(tokens,tokens[1].n==="uma"?3:2)};
+  if(tokens[0].n==="nota"&&tokens.length>1)return{type:"note-add",arg:origFrom(tokens,1)};
+  /* 3) listas específicas */
+  if(/o que voce lembra|suas memorias|minha memoria/.test(t))return{type:"memory-list"};
+  if(/^(meus lembretes|lembretes|lista.*lembretes|quais.*lembretes.*)$/.test(t))return{type:"reminders-list"};
+  if(/\btarefas\b/.test(t))return{type:"tasks-list"};
+  if(/\bhabitos\b/.test(t))return{type:"habits-list"};
+  if(/minhas notas|^notas$/.test(t))return{type:"notes-list"};
+  /* 4) timer (antes de "tempo" genérico) */
+  var tim=parseTimerIntent(t);
+  if(tim)return tim;
+  /* 5) genéricos */
+  if(/\bresumo\b/.test(t))return{type:"summary"};
+  if(/(clima|previsao|vai chover|temperatura|como esta o tempo|tempo hoje|tempo agora|tempo em sao jose)/.test(t))
+    return{type:"weather"};
+  if(/que horas|horas sao/.test(t))return{type:"time"};
+  if(/que dia|data de hoje|dia e hoje/.test(t))return{type:"date"};
+  if(/(candidatura|candidaturas|vagas|emprego)/.test(t))return{type:"jobs"};
+  return{type:"unknown",arg:original};
+}
+function isValidDateISO(s){
+  if(typeof s!=="string")return false;
+  var m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12||d<1||d>31)return false;
+  var dt=new Date(Date.UTC(y,mo-1,d));
+  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d;
+}
+function isValidDateTime(s){
+  if(typeof s!=="string")return false;
+  var m=s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if(!m||!isValidDateISO(m[1]))return false;
+  if(+m[2]>23||+m[3]>59||(m[4]&&+m[4]>59))return false;
+  return !isNaN(new Date(s).getTime());
+}
+function plural(n,sing,plur){return n+" "+(n===1?sing:plur);}
+var _idCounter=0;
+function sanitizeState(input){
+  var dropped=0,adjusted=0;
+  function plain(o){return o&&typeof o==="object"&&!Array.isArray(o);}
+  function cleanStr(v,max){
+    if(typeof v!=="string")return null;
+    var s=v.trim();if(!s)return null;
+    return s.slice(0,max||300);
+  }
+  function optStr(v,max){var s=cleanStr(v,max);return s===null?"":s;}
+  function uniqId(v,seen){
+    var id=(typeof v==="string"||typeof v==="number")?String(v).trim().slice(0,64):"";
+    if(!id||seen[id]){id="id-"+(++_idCounter)+"-"+Math.random().toString(36).slice(2,8);adjusted++;}
+    seen[id]=true;return id;
+  }
+  function arr(key){
+    if(input[key]===undefined)return[];
+    if(!Array.isArray(input[key])){dropped++;return[];}
+    return input[key].slice(0,1000);
+  }
+  var st={tasks:[],habits:[],reminders:[],notes:[],jobs:[],
+    voiceURI:optStr(input.voiceURI,300),
+    voiceOn:typeof input.voiceOn==="boolean"?input.voiceOn:true,
+    waDraft:typeof input.waDraft==="string"?input.waDraft.slice(0,2000):"",
+    seeded:true};
+  var seen={};
+  arr("tasks").forEach(function(it){
+    if(!plain(it)){dropped++;return;}
+    var text=cleanStr(it.text,300);if(!text){dropped++;return;}
+    st.tasks.push({id:uniqId(it.id,seen),text:text,done:it.done===true});
+  });
+  seen={};
+  arr("habits").forEach(function(it){
+    if(!plain(it)){dropped++;return;}
+    var text=cleanStr(it.text,200);if(!text){dropped++;return;}
+    var doneOn="";
+    if(typeof it.doneOn==="string"&&it.doneOn){
+      if(isValidDateISO(it.doneOn))doneOn=it.doneOn;else adjusted++;
+    }
+    st.habits.push({id:uniqId(it.id,seen),text:text,doneOn:doneOn});
+  });
+  seen={};
+  arr("reminders").forEach(function(it){
+    if(!plain(it)){dropped++;return;}
+    var text=cleanStr(it.text,300);if(!text){dropped++;return;}
+    if(!isValidDateTime(it.when)){dropped++;return;}
+    st.reminders.push({id:uniqId(it.id,seen),text:text,
+      when:new Date(it.when).toISOString(),fired:it.fired===true});
+  });
+  seen={};
+  arr("notes").forEach(function(it){
+    if(!plain(it)){dropped++;return;}
+    var text=cleanStr(it.text,500);if(!text){dropped++;return;}
+    st.notes.push({id:uniqId(it.id,seen),text:text});
+  });
+  seen={};
+  var statusMap={enviada:"enviada",enviado:"enviada",aguardando:"aguardando",
+    entrevista:"entrevista",recusada:"recusada",recusado:"recusada",pendente:"pendente"};
+  arr("jobs").forEach(function(it){
+    if(!plain(it)){dropped++;return;}
+    var role=cleanStr(it.role,160);if(!role){dropped++;return;}
+    var status=statusMap[norm(it.status||"")];
+    if(!status){status="pendente";adjusted++;}
+    var date="";
+    if(typeof it.date==="string"&&it.date){
+      if(isValidDateISO(it.date))date=it.date;else adjusted++;
+    }
+    st.jobs.push({id:uniqId(it.id,seen),company:optStr(it.company,120),role:role,
+      place:optStr(it.place,120),status:status,date:date,next:optStr(it.next,200)});
+  });
+  return{state:st,dropped:dropped,adjusted:adjusted};
+}
+function validateImport(parsed){
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))
+    return{ok:false,error:"Esse arquivo não é um backup do Mimo."};
+  var data=parsed;
+  if(parsed.app!==undefined||parsed.schemaVersion!==undefined||parsed.data!==undefined){
+    if(parsed.app!=="mimo")
+      return{ok:false,error:"Esse arquivo é de outro aplicativo, não é backup do Mimo."};
+    if(typeof parsed.schemaVersion==="number"&&parsed.schemaVersion>2)
+      return{ok:false,error:"Esse backup é de uma versão mais nova do Mimo do que esta página. Atualize o Mimo antes de importar."};
+    if(!parsed.data||typeof parsed.data!=="object"||Array.isArray(parsed.data))
+      return{ok:false,error:"Esse backup do Mimo está incompleto (sem os dados dentro)."};
+    data=parsed.data;
+  }
+  var keys=["tasks","habits","reminders","notes","jobs"],present=0;
+  for(var i=0;i<keys.length;i++){
+    if(data[keys[i]]!==undefined){
+      if(!Array.isArray(data[keys[i]]))
+        return{ok:false,error:"Esse arquivo não é um backup válido do Mimo (a parte de "+keys[i]+" está quebrada)."};
+      present++;
+    }
+  }
+  if(!present)return{ok:false,error:"Esse arquivo não é um backup do Mimo (não tem tarefas, vagas, notas nem lembretes dentro)."};
+  var clean=sanitizeState(data);
+  return{ok:true,state:clean.state,dropped:clean.dropped,adjusted:clean.adjusted};
+}
+function weekCount(jobs,now){
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  return jobs.filter(function(j){
+    if(j.status==="recusada"||j.status==="pendente")return false;
+    if(!isValidDateISO(j.date))return false;
+    var d=new Date(j.date+"T00:00:00").getTime();
+    var diff=Math.round((today-d)/86400000);
+    return diff>=0&&diff<=6;
+  }).length;
+}
+function statusCounts(jobs){
+  var c={};JOB_STATUSES.forEach(function(s){c[s]=0;});
+  jobs.forEach(function(j){if(c.hasOwnProperty(j.status))c[j.status]++;});
+  return c;
+}
+function wakeMatch(transcript){
+  var tokens=tokenize(transcript);
+  if(tokens.length>=2&&((tokens[0].n==="ei"&&tokens[1].n==="mimo")||
+     (tokens[0].n==="mimo"&&tokens[1].n==="ok")||(tokens[0].n==="ok"&&tokens[1].n==="mimo")))
+    return{command:origFrom(tokens,2)};
+  return null;
+}
+/* ================= TESTABLE-END ================= */
+
+var $=function(id){return document.getElementById(id);};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function pad(n){return (n<10?"0":"")+n;}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function scrollToSection(id){
+  var target=$(id);if(!target)return;
+  try{history.pushState(null,"","#"+id);}catch(e){location.hash=id;}
+  try{target.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+}
+window.addEventListener("popstate",function(){
+  var id=(location.hash||"").replace("#","");
+  var target=id&&$(id);
+  if(target)try{target.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+  else try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}
+});
+$("backTop").addEventListener("click",function(){scrollToSection("inicio");});
+
+/* ---------- Estado (só neste aparelho) ---------- */
+var STORE_KEY="mimo-v2-v1";
+function seedJobs(){return[
+  {id:uid(),company:"",role:"Analista de Expedição Jr",place:"Curitiba",status:"enviada",date:"2026-12-25",next:"Aguardar retorno"},
+  {id:uid(),company:"iFood",role:"BI Jr",place:"Remoto",status:"enviada",date:"2026-12-25",next:"Aguardar retorno"},
+  {id:uid(),company:"iFood",role:"Operações Logísticas Jr",place:"Remoto",status:"enviada",date:"2026-12-25",next:"Aguardar retorno"},
+  {id:uid(),company:"Suzano",role:"Logística Distribuição Jr",place:"São José dos Pinhais",status:"enviada",date:"2026-12-25",next:"Aguardar retorno"},
+  {id:uid(),company:"Magnetron",role:"Suprimentos JR",place:"",status:"enviada",date:"2026-12-22",next:"Confirmar e-mail da conta"},
+  {id:uid(),company:"Stefanini",role:"Logística Pleno",place:"",status:"entrevista",date:"",next:"Gravar a entrevista digital"},
+  {id:uid(),company:"DSV",role:"Operador de Logística II",place:"",status:"pendente",date:"",next:"Criar cadastro pra enviar"},
+  {id:uid(),company:"Britânia",role:"Assistente de Importação",place:"",status:"recusada",date:"2026-12-25",next:"Encerrada — seguir pra próxima"}
+];}
+function defaultState(){return{
+  tasks:[],habits:[{id:uid(),text:"Beber água",doneOn:""},{id:uid(),text:"Estudar 20 minutos",doneOn:""}],
+  reminders:[],notes:[],jobs:seedJobs(),
+  voiceURI:"",voiceOn:true,waDraft:"",seeded:true
+};}
+function emptyState(){return{tasks:[],habits:[],reminders:[],notes:[],jobs:[],
+  voiceURI:"",voiceOn:true,waDraft:"",seeded:true};}
+var S,loadWarningText="",pendingSaveAfterRender=false;
+(function loadState(){
+  var raw=null;
+  try{raw=localStorage.getItem(STORE_KEY);}catch(e){}
+  if(!raw){S=defaultState();pendingSaveAfterRender=true;return;}
+  var parsed;
+  try{parsed=JSON.parse(raw);}
+  catch(e){
+    /* dado corrompido: guarda o bruto em quarentena, avisa na tela,
+       começa vazio (sem ressemear candidaturas em silêncio) */
+    var qk=STORE_KEY+"-corrompido-"+Date.now();
+    try{localStorage.setItem(qk,raw);}catch(e2){}
+    S=emptyState();pendingSaveAfterRender=true;
+    loadWarningText="⚠️ Kleiton, os dados salvos neste aparelho estavam corrompidos e não deu pra ler. "+
+      "Guardei uma cópia do arquivo bruto aqui no aparelho (chave de quarentena) e comecei com as listas vazias — "+
+      "não recriei suas candidaturas por cima sem te avisar. Se você tem um backup exportado, importe ele na seção Limites honestos. "+
+      "Se quiser as candidaturas iniciais de volta, toque em “Restaurar candidaturas iniciais” lá embaixo.";
+    return;
+  }
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)){
+    var qk2=STORE_KEY+"-corrompido-"+Date.now();
+    try{localStorage.setItem(qk2,raw);}catch(e3){}
+    S=emptyState();pendingSaveAfterRender=true;
+    loadWarningText="⚠️ Kleiton, os dados salvos neste aparelho estavam num formato estranho. Guardei uma cópia bruta em quarentena aqui no aparelho e comecei com as listas vazias, sem ressemear nada em silêncio. Importe um backup se tiver, ou restaure as candidaturas iniciais na seção Limites honestos.";
+    return;
+  }
+  var clean=sanitizeState(parsed);
+  S=clean.state;
+  if(clean.dropped||clean.adjusted){
+    loadWarningText="⚠️ Kleiton, ao abrir eu conferi seus dados salvos: "+
+      (clean.dropped?plural(clean.dropped,"item inválido foi descartado","itens inválidos foram descartados"):"")+
+      (clean.dropped&&clean.adjusted?" e ":"")+
+      (clean.adjusted?plural(clean.adjusted,"item foi ajustado","itens foram ajustados")+" (status, data ou identificação)":"")+
+      ". O resto está como você deixou.";
+    pendingSaveAfterRender=true;
+  }
+})();
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY,JSON.stringify(S));
+    var w=$("saveWarning");if(w){w.classList.remove("show");w.textContent="";}
+    return true;
+  }catch(e){
+    var w2=$("saveWarning");
+    if(w2){w2.textContent="⚠️ Não consegui salvar neste aparelho agora (memória do navegador cheia ou navegação privada). O que você fez continua na tela, mas pode sumir ao fechar. Exporte um backup na seção Limites honestos e libere espaço, Kleiton.";
+      w2.classList.add("show");}
+    return false;
+  }
+}
+
+/* ---------- Conversa / estado visual ---------- */
+var stateNames={idle:"em repouso",listening:"te ouvindo",speaking:"falando"};
+function setState(st){document.body.dataset.state=st;$("stateLabel").textContent=stateNames[st]||st;}
+function addMsg(who,text){
+  var log=$("chatLog"),d=el("div","msg "+who);
+  d.appendChild(el("small",null,who==="mimo"?"Mimo":"Kleiton"));
+  d.appendChild(document.createTextNode(text));
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+  while(log.children.length>60)log.removeChild(log.firstChild);
+}
+function setMicState(text){$("micState").textContent=text;}
+
+/* ---------- Voz falada ---------- */
+var voices=[],chosenVoice=null,speechSeq=0,speechTimer=null;
+var maleHints=["antonio","antônio","daniel","ricardo","felipe","paulo","carlos","fernando","luciano","marcos","rafael","thiago","bruno","diego","jorge","joaquim","duarte","male","masculin","masculino"];
+var femaleHints=["francisca","maria","luciana","camila","fernanda","juliana","vitoria","vitória","leticia","letícia","female","feminin","feminino"];
+function voiceNameHas(n,hints){return hints.some(function(h){return n.indexOf(h)>=0;});}
+function scoreVoice(v){
+  var n=(v.name||"").toLowerCase(),lang=(v.lang||"").toLowerCase().replace("_","-"),sc=0;
+  if(lang==="pt-br")sc+=100;else if(lang.indexOf("pt-br")===0)sc+=92;else if(lang.indexOf("pt")===0)sc+=8;else return -1;
+  /* Qualidade primeiro: uma voz natural feminina soa menos robô que uma masculina antiga. */
+  if(/natural|neural/.test(n))sc+=65;
+  if(/premium|enhanced|wavenet|studio|high quality|alta qualidade/.test(n))sc+=55;
+  if(n.indexOf("google")>=0)sc+=48;
+  if(n.indexOf("online")>=0)sc+=32;
+  if(n.indexOf("microsoft")>=0)sc+=18;
+  if(v.localService===false)sc+=8;
+  if(voiceNameHas(n,maleHints))sc+=28;
+  if(voiceNameHas(n,femaleHints))sc-=14;
+  if(/compact|espeak|robot/.test(n))sc-=45;
+  return sc;
+}
+function voiceTags(v,recommended){
+  var n=(v.name||"").toLowerCase(),tags=[];
+  if(recommended)tags.push("recomendada");
+  if(/natural|neural/.test(n))tags.push("natural");
+  if(/premium|enhanced|wavenet|studio|high quality|alta qualidade/.test(n))tags.push("alta qualidade");
+  if(n.indexOf("google")>=0)tags.push("Google");
+  if(voiceNameHas(n,maleHints))tags.push("masculina");
+  else if(voiceNameHas(n,femaleHints))tags.push("feminina");
+  if(/^pt[-_]pt/i.test(v.lang||""))tags.push("Portugal");
+  return tags.length?" — "+tags.join(", "):"";
+}
+function loadVoices(){
+  var sel=$("voiceSelect");
+  if(!("speechSynthesis" in window)){
+    sel.innerHTML="";var o=el("option",null,"Sem voz falada neste navegador");o.value="";sel.appendChild(o);
+    $("voiceNote").textContent="Este navegador não tem voz falada. As respostas continuam aparecendo escritas na conversa.";
+    return;
+  }
+  voices=speechSynthesis.getVoices()||[];
+  var pt=voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("pt")===0;});
+  pt.sort(function(a,b){return scoreVoice(b)-scoreVoice(a)||String(a.name).localeCompare(String(b.name));});
+  sel.innerHTML="";
+  if(!pt.length){
+    var o2=el("option",null,"Sem voz pt-BR instalada neste aparelho");o2.value="";sel.appendChild(o2);
+    chosenVoice=null;
+    $("voiceNote").textContent="Não achei voz em português neste aparelho. Abra o passo a passo logo abaixo para baixar a voz do Google em português (Brasil). As respostas escritas funcionam normalmente.";
+    return;
+  }
+  pt.forEach(function(v,i){
+    var o=el("option",null,v.name+" ("+v.lang+")"+voiceTags(v,i===0));o.value=v.voiceURI||v.name;sel.appendChild(o);
+  });
+  var saved=pt.filter(function(v){return (v.voiceURI||v.name)===S.voiceURI;})[0];
+  chosenVoice=saved||pt[0];
+  sel.value=chosenVoice.voiceURI||chosenVoice.name;
+  $("voiceNote").textContent="Voz atual: "+chosenVoice.name+voiceTags(chosenVoice,chosenVoice===pt[0])+
+    (/^pt[-_]pt/i.test(chosenVoice.lang||"")?" — atenção: é português de Portugal, o sotaque muda.":"")+
+    ". Eu falo mais calmo, com tom levemente grave e pausas entre frases. Se ainda soar robô, ouça a amostra de outra voz da lista ou baixe a voz do Google de alta qualidade no passo a passo abaixo.";
+}
+if("speechSynthesis" in window){
+  loadVoices();
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);
+  else speechSynthesis.onvoiceschanged=loadVoices;
+}else loadVoices();
+
+function spokenNumber(raw){
+  return String(raw).replace(/\./g,"").replace(","," vírgula ");
+}
+function normalizeForSpeech(text){
+  var t=String(text||"");
+  var months=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  t=t.replace(/https?:\/\/\S+/g,"o link")
+     .replace(/\bwww\.\S+/g,"o site")
+     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu," ")
+     .replace(/[*_#>`|•·]/g,", ");
+  /* Datas e horários antes das barras/dois-pontos genéricos. */
+  t=t.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g,function(m,d,mo,y){
+    var mi=parseInt(mo,10)-1;return mi>=0&&mi<12?parseInt(d,10)+" de "+months[mi]+" de "+y:m;});
+  t=t.replace(/\b(\d{1,2})\/(\d{1,2})\b/g,function(m,d,mo){
+    var mi=parseInt(mo,10)-1;return mi>=0&&mi<12?parseInt(d,10)+" de "+months[mi]:m;});
+  t=t.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g,function(m,h,mi){
+    h=parseInt(h,10);mi=parseInt(mi,10);
+    return h+(h===1?" hora":" horas")+(mi?" e "+mi+(mi===1?" minuto":" minutos"):"");});
+  /* Dinheiro, porcentagem e unidades comuns. */
+  t=t.replace(/R\$\s*([\d.]+)(?:,(\d{1,2}))?/g,function(m,reais,cent){
+    var r=spokenNumber(reais),c=cent?parseInt((cent+"0").slice(0,2),10):0;
+    return r+(r==="1"?" real":" reais")+(c?" e "+c+(c===1?" centavo":" centavos"):"");});
+  t=t.replace(/(\d+(?:[.,]\d+)?)\s*%/g,function(m,n){return spokenNumber(n)+" por cento";});
+  t=t.replace(/\b(\d+(?:[.,]\d+)?)\s*(kg|km|cm|mm|ml|gb|mb|tb)\b/gi,function(m,n,u){
+    var units={kg:"quilos",km:"quilômetros",cm:"centímetros",mm:"milímetros",ml:"mililitros",gb:"gigabytes",mb:"megabytes",tb:"terabytes"};
+    return spokenNumber(n)+" "+units[u.toLowerCase()];});
+  t=t.replace(/\b([01]?\d|2[0-3])h([0-5]\d)\b/g,function(m,h,mi){h=parseInt(h,10);mi=parseInt(mi,10);return h+(h===1?" hora":" horas")+(mi?" e "+mi+(mi===1?" minuto":" minutos"):"");});
+  t=t.replace(/\b(\d+(?:[.,]\d+)?)\s*h\b/g,function(m,n){return spokenNumber(n)+(n==="1"?" hora":" horas");});
+  t=t.replace(/\b(\d+(?:[.,]\d+)?)\s*min\b/g,function(m,n){return spokenNumber(n)+(n==="1"?" minuto":" minutos");});
+  /* Números com milhar/decimal no padrão brasileiro. */
+  t=t.replace(/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/g,function(m){return spokenNumber(m);});
+  t=t.replace(/\b\d+,\d+\b/g,function(m){return spokenNumber(m);});
+  /* Siglas: soletra em português, com exceções que já são faladas como palavra. */
+  var letterNames={A:"á",B:"bê",C:"cê",D:"dê",E:"é",F:"éfe",G:"gê",H:"agá",I:"i",J:"jota",K:"cá",L:"éle",M:"ême",N:"êne",O:"ó",P:"pê",Q:"quê",R:"érre",S:"ésse",T:"tê",U:"u",V:"vê",W:"dáblio",X:"xis",Y:"ípsilon",Z:"zê"};
+  var spokenWords={PIX:"pix",APP:"aplicativo",OK:"ok",XP:"éxis pê",IA:"i á",PC:"pê cê",OS:"ó ésse"};
+  var knownSiglas={CPF:1,CNPJ:1,CEP:1,RG:1,KPI:1,BI:1,PDF:1,HTML:1,CSS:1,SQL:1,API:1,URL:1,SMS:1,GPS:1,USB:1,LED:1,RH:1,CLT:1,MEI:1,NF:1,CTE:1,MDFE:1,PDV:1,ERP:1,CRM:1,TI:1,TV:1,ID:1};
+  t=t.replace(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,6}\b/g,function(m){
+    if(spokenWords[m])return spokenWords[m];
+    if(!knownSiglas[m])return m;
+    return m.split("").map(function(ch){return letterNames[ch]||ch.toLowerCase();}).join(" ");
+  });
+  t=t.replace(/\s*\+\s*/g," mais ")
+     .replace(/\s*=\s*/g," igual a ")
+     .replace(/\s*\/\s*/g," ou ")
+     .replace(/[—–]/g,", ")
+     .replace(/\s+/g," ")
+     .replace(/\s+([,.!?;:])/g,"$1")
+     .trim();
+  return t;
+}
+function splitSpeechParts(clean){
+  var sentences=clean.split(/(?<=[.!?])\s+/).filter(Boolean),parts=[];
+  sentences.forEach(function(sentence){
+    var chunks=sentence.split(/(?<=[;:])\s+/).filter(Boolean);
+    chunks.forEach(function(chunk){
+      while(chunk.length>150){
+        var cut=chunk.lastIndexOf(", ",150);
+        if(cut<70)cut=chunk.lastIndexOf(" ",150);
+        if(cut<40)break;
+        parts.push(chunk.slice(0,cut+1).trim());
+        chunk=chunk.slice(cut+1).trim();
+      }
+      if(chunk)parts.push(chunk);
+    });
+  });
+  return parts.length?parts:[clean];
+}
+function stopSpeaking(){
+  speechSeq++;
+  if(speechTimer){clearTimeout(speechTimer);speechTimer=null;}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  setState(typeof recogActive!=="undefined"&&recogActive?"listening":"idle");
+}
+function speak(text,force){
+  addMsg("mimo",text);
+  if(!S.voiceOn&&!force)return;
+  if(!("speechSynthesis" in window))return;
+  stopSpeaking();
+  var seq=speechSeq;
+  var parts=splitSpeechParts(normalizeForSpeech(text));
+  setState("speaking");
+  function speakPart(index){
+    if(seq!==speechSeq)return;
+    if(index>=parts.length){setState(typeof recogActive!=="undefined"&&recogActive?"listening":"idle");return;}
+    var u=new SpeechSynthesisUtterance(parts[index]);
+    u.lang=(chosenVoice&&chosenVoice.lang)||"pt-BR";
+    if(chosenVoice)u.voice=chosenVoice;
+    u.rate=0.95;u.pitch=0.9;u.volume=1;
+    var advanced=false;
+    function next(){
+      if(advanced||seq!==speechSeq)return;
+      advanced=true;
+      if(index>=parts.length-1){setState(typeof recogActive!=="undefined"&&recogActive?"listening":"idle");return;}
+      var pause=/[!?]$/.test(parts[index])?300:/[;:,]$/.test(parts[index])?170:240;
+      speechTimer=setTimeout(function(){speechTimer=null;speakPart(index+1);},pause);
+    }
+    u.onend=next;u.onerror=next;
+    speechSynthesis.speak(u);
+  }
+  speakPart(0);
+}
+function reply(text){speak(text);}
+
+/* ---------- Relógio + resumo ---------- */
+function tickClock(){
+  var d=new Date();
+  $("bigClock").textContent=pad(d.getHours())+":"+pad(d.getMinutes());
+  $("bigSec").textContent=":"+pad(d.getSeconds());
+  $("bigDate").textContent=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var h=d.getHours(),g=h<6?"Boa madrugada":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  var gr=$("greeting");gr.textContent=g+", ";
+  var sp=el("span",null,"Kleiton");gr.appendChild(sp);gr.appendChild(document.createTextNode("."));
+}
+setInterval(tickClock,1000);tickClock();
+setInterval(function(){renderSummary();},30000);
+function fmtDate(iso){
+  if(!isValidDateISO(iso))return"sem data";
+  var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];
+}
+function summaryText(){
+  var d=new Date(),h=d.getHours();
+  var g=h<6?"Boa madrugada":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  var parts=[g+", Kleiton. Hoje é "+d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})+", são "+pad(h)+":"+pad(d.getMinutes())+"."];
+  var open=S.tasks.filter(function(t){return !t.done;});
+  parts.push(open.length?(plural(open.length,"tarefa aberta","tarefas abertas")+": "+open.slice(0,3).map(function(t){return t.text;}).join("; ")+"."):"Nenhuma tarefa aberta. Boa.");
+  var hab=S.habits.filter(function(x){return x.doneOn===todayKey();}).length;
+  if(S.habits.length)parts.push("Hábitos de hoje: "+hab+" de "+S.habits.length+(S.habits.length===1?" feito.":" feitos."));
+  var soon=S.reminders.filter(function(r){return !r.fired&&new Date(r.when)>new Date();})
+    .sort(function(a,b){return new Date(a.when)-new Date(b.when);})[0];
+  if(soon){var w=new Date(soon.when);
+    parts.push("Próximo lembrete: "+soon.text+", "+pad(w.getDate())+"/"+pad(w.getMonth()+1)+" às "+pad(w.getHours())+":"+pad(w.getMinutes())+".");}
+  var c=statusCounts(S.jobs);
+  var waiting=c.enviada+c.aguardando+c.entrevista;
+  parts.push("Candidaturas: "+plural(S.jobs.length,"no painel","no painel")+", "+
+    plural(waiting,"aguardando retorno ou em andamento","aguardando retorno ou em andamento")+", "+
+    plural(weekCount(S.jobs,new Date()),"enviada nesta semana (últimos 7 dias)","enviadas nesta semana (últimos 7 dias)")+".");
+  var nextJob=S.jobs.filter(function(j){return j.status==="entrevista"||j.status==="pendente";})[0]
+    ||S.jobs.filter(function(j){return j.status==="aguardando"||j.status==="enviada";})[0];
+  if(nextJob)parts.push("Próxima ação: "+(nextJob.next||"acompanhar")+" — "+(nextJob.company?nextJob.company+" · ":"")+nextJob.role+".");
+  parts.push("Clima de São José dos Pinhais eu não tenho ao vivo aqui offline; tem atalho na tela, e o Creitin traz no resumo das 9h.");
+  return parts.join(" ");
+}
+function renderSummary(){$("summaryText").textContent=summaryText();}
+
+/* ---------- Listas simples editáveis ---------- */
+function renderSimple(listId,items,opts){
+  var ul=$(listId);ul.innerHTML="";
+  if(!items.length){ul.appendChild(el("li","empty",opts.empty));return;}
+  items.forEach(function(item){
+    var li=el("li",opts.done&&opts.done(item)?"done":"");
+    if(opts.toggle){
+      var isDone=!!(opts.done&&opts.done(item));
+      var chk=el("button","check",isDone?"✓":"");
+      chk.type="button";
+      chk.setAttribute("aria-pressed",isDone?"true":"false");
+      chk.setAttribute("aria-label",(isDone?"Desmarcar":"Marcar como feito")+": "+item.text);
+      chk.addEventListener("click",function(){opts.toggle(item);});
+      li.appendChild(chk);
+    }
+    if(opts.tag)li.appendChild(el("span","tag",opts.tag(item)));
+    li.appendChild(el("span","grow",item.text));
+    if(opts.edit){
+      var ed=el("button","editbtn","Editar");ed.type="button";
+      ed.setAttribute("aria-label","Editar: "+item.text);
+      ed.addEventListener("click",function(){opts.edit(item);});
+      li.appendChild(ed);
+    }
+    var x=el("button","xbtn","×");x.type="button";
+    x.setAttribute("aria-label","Apagar: "+item.text);
+    x.addEventListener("click",function(){
+      if(confirm("Apagar “"+item.text+"”?"))opts.del(item);
+    });
+    li.appendChild(x);ul.appendChild(li);
+  });
+}
+function editTextItem(item,max,after){
+  var v=prompt("Editar:",item.text);
+  if(v===null)return;
+  v=v.trim().slice(0,max);
+  if(!v){alert("Texto vazio não vale, Kleiton — mantive o original.");return;}
+  item.text=v;save();after();
+}
+function renderTasks(){
+  var open=S.tasks.filter(function(t){return !t.done;}).length;
+  $("taskCount").textContent=open?"· "+plural(open,"aberta","abertas"):"";
+  renderSimple("taskList",S.tasks,{
+    empty:"Sem tarefas. Adicione a primeira, Kleiton.",
+    done:function(t){return t.done;},
+    toggle:function(t){t.done=!t.done;save();renderTasks();},
+    edit:function(t){editTextItem(t,300,renderTasks);},
+    del:function(t){S.tasks=S.tasks.filter(function(x){return x.id!==t.id;});save();renderTasks();}
+  });
+  renderSummary();
+}
+function renderHabits(){
+  renderSimple("habitList",S.habits,{
+    empty:"Sem hábitos ainda.",
+    done:function(h){return h.doneOn===todayKey();},
+    toggle:function(h){h.doneOn=h.doneOn===todayKey()?"":todayKey();save();renderHabits();},
+    edit:function(h){editTextItem(h,200,renderHabits);},
+    del:function(h){S.habits=S.habits.filter(function(x){return x.id!==h.id;});save();renderHabits();}
+  });
+  renderSummary();
+}
+function localInputValue(iso){
+  var d=new Date(iso);
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function renderReminders(){
+  var items=S.reminders.slice().sort(function(a,b){return new Date(a.when)-new Date(b.when);});
+  renderSimple("remList",items,{
+    empty:"Nenhum lembrete agendado.",
+    done:function(r){return r.fired;},
+    tag:function(r){var d=new Date(r.when);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes());},
+    edit:function(r){
+      var v=prompt("Editar lembrete:",r.text);if(v===null)return;
+      v=v.trim().slice(0,300);if(!v){alert("Texto vazio não vale, Kleiton — mantive o original.");return;}
+      var w=prompt("Data e hora (ano-mês-diaThora:minuto), ex.: 2026-12-27T15:00",localInputValue(r.when));
+      if(w===null)return;
+      if(!isValidDateTime(w.trim())){alert("Essa data/hora não é válida, Kleiton — mantive o lembrete original.");return;}
+      var when=new Date(w.trim());
+      if(when<=new Date()&&!confirm("Esse horário já passou, Kleiton. Salvar mesmo assim? Ele dispararia na hora com a página aberta."))return;
+      r.text=v;r.when=when.toISOString();r.fired=when<=new Date()?r.fired:false;
+      save();renderReminders();
+    },
+    del:function(r){S.reminders=S.reminders.filter(function(x){return x.id!==r.id;});save();renderReminders();}
+  });
+  renderSummary();
+}
+function renderNotes(){
+  renderSimple("noteList",S.notes,{
+    empty:"Nenhuma nota ainda. Fala “lembra que…” e eu guardo.",
+    edit:function(n){editTextItem(n,500,renderNotes);},
+    del:function(n){S.notes=S.notes.filter(function(x){return x.id!==n.id;});save();renderNotes();}
+  });
+}
+
+/* ---------- Painel de vagas ---------- */
+var jobFilter="todas",editingJobId=null;
+var STATUS_LABEL={enviada:"Enviada",aguardando:"Aguardando",entrevista:"Entrevista",recusada:"Recusada",pendente:"Pendente"};
+var STATUS_PLURAL={enviada:"enviadas",aguardando:"aguardando",entrevista:"em entrevista",recusada:"recusadas",pendente:"pendentes"};
+function renderJobs(restoreFocus){
+  var c=statusCounts(S.jobs);
+  var box=$("jobCounters");box.innerHTML="";
+  [["Enviadas nesta semana (7 dias)",weekCount(S.jobs,new Date())],
+   ["Aguardando / em andamento",c.enviada+c.aguardando+c.entrevista],
+   ["Entrevistas",c.entrevista],["Pendentes de você",c.pendente],
+   ["Recusadas",c.recusada],["Total no painel",S.jobs.length]
+  ].forEach(function(pair){
+    var d=el("div","counter");d.appendChild(el("b",null,String(pair[1])));d.appendChild(el("span",null,pair[0]));box.appendChild(d);
+  });
+  var fbox=$("jobFilters");fbox.innerHTML="";
+  ["todas"].concat(JOB_STATUSES).forEach(function(st){
+    var count=st==="todas"?S.jobs.length:c[st];
+    var label=(st==="todas"?"Todas":STATUS_LABEL[st])+" ("+count+")";
+    var b=el("button","chip",label);
+    b.type="button";b.dataset.filter=st;
+    b.setAttribute("aria-pressed",jobFilter===st?"true":"false");
+    b.setAttribute("aria-label","Filtrar candidaturas: "+label);
+    b.addEventListener("click",function(){jobFilter=st;renderJobs(true);});
+    fbox.appendChild(b);
+  });
+  if(restoreFocus){
+    var chip=fbox.querySelector('[data-filter="'+jobFilter+'"]');
+    if(chip)chip.focus();
+  }
+  var list=$("jobList");list.innerHTML="";
+  var items=S.jobs.filter(function(j){return jobFilter==="todas"||j.status===jobFilter;});
+  if(!items.length){
+    list.appendChild(el("p","note",jobFilter==="todas"
+      ?"Nenhuma candidatura no painel ainda, Kleiton. Adicione uma no formulário abaixo ou restaure as candidaturas iniciais na seção Limites honestos."
+      :"Nenhuma candidatura "+STATUS_PLURAL[jobFilter]+" por aqui (0 de "+S.jobs.length+"). Toque em “Todas ("+S.jobs.length+")” pra ver o painel inteiro."));
+  }
+  items.forEach(function(j){
+    var card=el("article","job");
+    card.appendChild(el("h3",null,(j.company?j.company+" — ":"")+j.role));
+    var meta=el("div","meta");
+    meta.appendChild(el("span","st st-"+j.status,STATUS_LABEL[j.status]||j.status));
+    meta.appendChild(document.createTextNode("  "+(j.place?j.place+" · ":"")+fmtDate(j.date)));
+    if(!j.company)meta.appendChild(document.createTextNode(" · empresa a confirmar (edite)"));
+    card.appendChild(meta);
+    if(j.next)card.appendChild(el("div","meta","Próxima ação: "+j.next));
+    var row=el("div","row");row.style.marginTop="10px";
+    var ed=el("button","editbtn","Editar");ed.type="button";
+    ed.setAttribute("aria-label","Editar candidatura "+(j.company?j.company+" — ":"")+j.role);
+    ed.addEventListener("click",function(){startEditJob(j);});
+    var del=el("button","btn danger-ghost small","Excluir");del.type="button";
+    del.setAttribute("aria-label","Excluir candidatura "+(j.company?j.company+" — ":"")+j.role);
+    del.addEventListener("click",function(){
+      if(confirm("Excluir a candidatura "+(j.company?j.company+" — ":"")+j.role+" do painel?")){
+        if(editingJobId===j.id)resetJobForm();
+        S.jobs=S.jobs.filter(function(x){return x.id!==j.id;});save();renderJobs();renderSummary();
+      }
+    });
+    row.appendChild(ed);row.appendChild(del);card.appendChild(row);
+    list.appendChild(card);
+  });
+  renderSummary();
+}
+function startEditJob(j){
+  editingJobId=j.id;
+  $("jobCompany").value=j.company||"";$("jobRole").value=j.role||"";
+  $("jobPlace").value=j.place||"";$("jobStatus").value=j.status;
+  $("jobDate").value=isValidDateISO(j.date)?j.date:"";$("jobNext").value=j.next||"";
+  $("jobFormTitle").textContent="Editar candidatura";
+  $("jobSubmit").textContent="Salvar alterações";
+  $("jobCancelEdit").style.display="";
+  $("jobFormState").textContent="";
+  try{$("jobForm").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
+  $("jobRole").focus();
+}
+function resetJobForm(){
+  editingJobId=null;$("jobForm").reset();
+  $("jobFormTitle").textContent="Adicionar candidatura";
+  $("jobSubmit").textContent="Adicionar";
+  $("jobCancelEdit").style.display="none";
+  $("jobFormState").textContent="";
+}
+$("jobForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var dateVal=$("jobDate").value;
+  if(($("jobDate").validity&&$("jobDate").validity.badInput)||(dateVal&&!isValidDateISO(dateVal))){
+    $("jobFormState").textContent="⚠️ Essa data não existe no calendário, Kleiton (tipo 30 de fevereiro). Corrija a data — não salvei nada.";
+    $("jobDate").focus();return;
+  }
+  var data={company:$("jobCompany").value.trim().slice(0,120),role:$("jobRole").value.trim().slice(0,160),
+    place:$("jobPlace").value.trim().slice(0,120),status:$("jobStatus").value,
+    date:dateVal,next:$("jobNext").value.trim().slice(0,200)};
+  if(!data.role){$("jobFormState").textContent="⚠️ Escreve o cargo da candidatura, Kleiton — sem cargo eu não salvo.";$("jobRole").focus();return;}
+  var wasHidden=false;
+  if(editingJobId){
+    var exists=S.jobs.some(function(j){return j.id===editingJobId;});
+    if(!exists){
+      resetJobForm();renderJobs();
+      reply("Essa candidatura não está mais no painel, Kleiton (pode ter sido excluída, importada ou apagada). Não salvei nada por cima — o formulário voltou pra “Adicionar candidatura”.");
+      return;
+    }
+    S.jobs=S.jobs.map(function(j){return j.id===editingJobId?Object.assign({},j,data):j;});
+    wasHidden=jobFilter!=="todas"&&jobFilter!==data.status;
+    if(wasHidden)jobFilter="todas";
+    save();resetJobForm();renderJobs();
+    reply("Candidatura atualizada: "+(data.company?data.company+" — ":"")+data.role+", status "+STATUS_LABEL[data.status]+"."+
+      (wasHidden?" Voltei o filtro pra “Todas” pra você ver ela na lista.":""));
+  }else{
+    data.id=uid();S.jobs.unshift(data);
+    wasHidden=jobFilter!=="todas"&&jobFilter!==data.status;
+    if(wasHidden)jobFilter="todas";
+    save();resetJobForm();renderJobs();
+    reply("Adicionei ao painel: "+(data.company?data.company+" — ":"")+data.role+"."+
+      (wasHidden?" Voltei o filtro pra “Todas” pra você ver ela na lista.":"")+
+      " Lembra: quem envia candidatura de verdade é o Creitin, com sua aprovação.");
+  }
+});
+$("jobCancelEdit").addEventListener("click",resetJobForm);
+
+/* ---------- Timer ---------- */
+var timer={total:25*60,left:25*60,interval:null};
+function fmtTimer(sec){sec=Math.max(0,sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return (h?h+":"+pad(m):pad(m))+":"+pad(s);}
+function renderTimer(){
+  $("timerDisplay").textContent=fmtTimer(timer.left);
+  $("timerBar").style.width=timer.total?Math.round(100*(1-timer.left/timer.total))+"%":"0%";
+}
+function beep(){
+  try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(function(t){var o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.001,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.3);
+      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.32);});
+  }catch(e){}
+}
+function startTimer(seconds){
+  stopTimer(true);
+  timer.total=seconds;timer.left=seconds;renderTimer();
+  timer.interval=setInterval(function(){
+    timer.left--;renderTimer();
+    if(timer.left<=0){stopTimer(true);beep();
+      reply("Kleiton, o timer de "+formatDurationLabel(timer.total)+" terminou. Pausa merecida.");}
+  },1000);
+}
+function stopTimer(silent){
+  if(timer.interval)clearInterval(timer.interval);
+  timer.interval=null;
+  if(!silent)renderTimer();
+}
+$("timerStart").addEventListener("click",function(){
+  var min=parseInt($("timerMin").value,10);
+  if(!min||min<1){$("timerState").textContent="⚠️ Timer precisa de pelo menos 1 minuto, Kleiton. Não iniciei.";return;}
+  if(min>600){$("timerState").textContent="⚠️ Meu teto é 600 minutos (10 horas), Kleiton. Não iniciei um timer maior que isso.";return;}
+  $("timerState").textContent="";
+  startTimer(min*60);
+  reply("Timer de "+formatDurationLabel(min*60)+" rodando, Kleiton. Te aviso no fim (se a voz estiver ligada).");
+});
+$("timerReset").addEventListener("click",function(){stopTimer();timer.left=timer.total;renderTimer();});
+Array.prototype.forEach.call(document.querySelectorAll("[data-min]"),function(b){
+  b.addEventListener("click",function(){
+    var min=parseInt(b.getAttribute("data-min"),10);
+    $("timerMin").value=min;$("timerState").textContent="";
+    startTimer(min*60);
+    reply("Timer de "+formatDurationLabel(min*60)+" rodando. Te aviso no fim (se a voz estiver ligada).");
+  });
+});
+renderTimer();
+
+/* ---------- WhatsApp (rascunho) ---------- */
+function updateWaLink(persist){
+  var txt=$("waMsg").value.trim();
+  $("waOpen").href="https://wa.me/?text="+encodeURIComponent(txt);
+  S.waDraft=txt.slice(0,2000);
+  if(persist!==false)save();
+}
+$("waMsg").value=S.waDraft||"";updateWaLink(false);
+$("waMsg").addEventListener("input",function(){updateWaLink();});
+$("waCopy").addEventListener("click",function(){
+  var txt=$("waMsg").value.trim();
+  if(!txt){$("waState").textContent="⚠️ A mensagem está vazia, Kleiton — escreve ou dita alguma coisa primeiro, aí eu copio.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){$("waState").textContent="Texto copiado. Cole onde quiser.";},
+      function(){$("waState").textContent="Não consegui copiar sozinho — selecione o texto e copie na mão.";});
+  }else{$("waMsg").select();$("waState").textContent="Selecionei o texto: copie com o teclado ou segure o dedo sobre ele.";}
+});
+
+/* ---------- Lembretes que disparam (página aberta) ---------- */
+setInterval(function(){
+  var now=new Date(),changed=false;
+  S.reminders.forEach(function(r){
+    if(!r.fired&&new Date(r.when)<=now){r.fired=true;changed=true;beep();reply("Lembrete, Kleiton: "+r.text);}
+  });
+  if(changed){save();renderReminders();}
+},20000);
+
+/* ---------- Execução de comandos (voz e texto, iguais) ---------- */
+function findByText(items,arg){
+  var a=norm(arg);if(!a)return null;
+  return items.filter(function(i){return norm(i.text).indexOf(a)>=0||a.indexOf(norm(i.text))>=0;})[0]||null;
+}
+function runCommand(raw){
+  var text=String(raw||"").trim();if(!text)return;
+  addMsg("me",text);
+  var it=parseIntent(text);
+  switch(it.type){
+    case "help":
+      reply("Posso: resumo do dia, tarefas, hábitos, lembretes, notas com “lembra que…”, timer, painel de candidaturas, rascunho de WhatsApp e atalho de clima. A lista completa está na seção Ajuda, aqui na tela.");
+      scrollToSection("ajuda");break;
+    case "limits":
+      reply("Limites honestos na tela, Kleiton. Resumo: eu sou offline neste aparelho, não substituo o Creitin, não busco vaga nem envio candidatura. Isso é com ele, com sua aprovação.");
+      scrollToSection("limites");break;
+    case "stop-speak":
+      stopSpeaking();
+      addMsg("mimo","Beleza, parei de falar.");break;
+    case "greet":reply("Fala, Kleiton. Quer o resumo do dia? É só pedir.");scrollToSection("inicio");break;
+    case "summary":reply(summaryText());scrollToSection("inicio");break;
+    case "weather":
+      reply("Clima ao vivo eu não tenho aqui offline, e não vou inventar temperatura. Deixei o atalho pra São José dos Pinhais na tela — toca em “Clima agora” pra ver de verdade. No resumo das 9h o Creitin traz o clima.");
+      scrollToSection("clima");break;
+    case "time":{var d=new Date();reply("São "+pad(d.getHours())+":"+pad(d.getMinutes())+", Kleiton.");scrollToSection("inicio");break;}
+    case "date":reply("Hoje é "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+".");scrollToSection("inicio");break;
+    case "jobs":{
+      var c=statusCounts(S.jobs);
+      reply("Painel de vagas: "+plural(S.jobs.length,"candidatura","candidaturas")+", "+
+        plural(weekCount(S.jobs,new Date()),"enviada nesta semana","enviadas nesta semana")+". "+
+        plural(c.enviada+c.aguardando,"aguardando retorno","aguardando retorno")+", "+
+        plural(c.entrevista,"em entrevista","em entrevista")+", "+
+        plural(c.pendente,"pendente de você","pendentes de você")+", "+
+        plural(c.recusada,"recusada","recusadas")+". "+
+        "Pra buscar vaga nova ou enviar candidatura, chama o Creitin — eu só acompanho aqui.");
+      scrollToSection("vagas");break;}
+    case "whatsapp":
+      if(it.arg){$("waMsg").value=it.arg.slice(0,2000);updateWaLink();
+        reply("Rascunho pronto na seção WhatsApp: “"+it.arg+"”. Revisa e toca em abrir — quem envia é você, eu não mando sozinho.");
+      }else reply("Escreve ou dita a mensagem na seção WhatsApp que eu monto o rascunho e o link. Quem envia é você.");
+      scrollToSection("whatsapp");break;
+    case "memory-add":case "note-add":
+      S.notes.unshift({id:uid(),text:it.arg.slice(0,500)});save();renderNotes();
+      reply("Guardei aqui neste aparelho: "+it.arg);scrollToSection("notas");break;
+    case "memory-list":case "notes-list":
+      reply(S.notes.length?("O que eu lembro aqui: "+S.notes.slice(0,6).map(function(n){return n.text;}).join("; ")+".")
+        :"Ainda não guardei nada. Fala “lembra que…” que eu anoto neste aparelho.");
+      scrollToSection("notas");break;
+    case "reminder-invalid":
+      reply(it.message);scrollToSection("lembretes");break;
+    case "reminder-add":{
+      var when=new Date();
+      when.setDate(when.getDate()+(it.dayOffset||0));
+      when.setHours(it.hour,it.minute,0,0);
+      if(!it.dayOffset&&when<=new Date())when.setDate(when.getDate()+1);
+      S.reminders.push({id:uid(),text:it.arg.slice(0,300),when:when.toISOString(),fired:false});
+      save();renderReminders();
+      reply("Lembrete criado: "+it.arg+", "+pad(when.getDate())+"/"+pad(when.getMonth()+1)+" às "+pad(it.hour)+":"+pad(it.minute)+". Disparo com esta página aberta.");
+      scrollToSection("lembretes");break;}
+    case "reminders-list":{
+      var act=S.reminders.filter(function(r){return !r.fired;});
+      reply(act.length?("Seus lembretes: "+act.map(function(r){var w=new Date(r.when);
+        return r.text+" ("+pad(w.getDate())+"/"+pad(w.getMonth()+1)+" "+pad(w.getHours())+":"+pad(w.getMinutes())+")";}).join("; ")+".")
+        :"Nenhum lembrete ativo. Fala “me lembra às 15h de…” que eu crio.");
+      scrollToSection("lembretes");break;}
+    case "task-add":
+      S.tasks.unshift({id:uid(),text:it.arg.slice(0,300),done:false});save();renderTasks();
+      reply("Tarefa adicionada: "+it.arg);scrollToSection("tarefas");break;
+    case "task-done":{
+      var t=findByText(S.tasks.filter(function(x){return !x.done;}),it.arg);
+      if(t){t.done=true;save();renderTasks();reply("Feita: "+t.text+". Boa, Kleiton.");}
+      else reply("Não achei tarefa aberta parecida com “"+it.arg+"”. Fala “minhas tarefas” pra ver a lista.");
+      scrollToSection("tarefas");break;}
+    case "tasks-list":{
+      var open=S.tasks.filter(function(x){return !x.done;});
+      reply(open.length?("Tarefas abertas: "+open.map(function(x){return x.text;}).join("; ")+".")
+        :"Nenhuma tarefa aberta, Kleiton.");
+      scrollToSection("tarefas");break;}
+    case "habit-add":
+      S.habits.push({id:uid(),text:it.arg.slice(0,200),doneOn:""});save();renderHabits();
+      reply("Hábito adicionado: "+it.arg);scrollToSection("habitos");break;
+    case "habit-done":{
+      var h=findByText(S.habits,it.arg);
+      if(h){h.doneOn=todayKey();save();renderHabits();reply("Hábito de hoje marcado: "+h.text+".");}
+      else reply("Não achei esse hábito. Fala “meus hábitos” pra ver.");
+      scrollToSection("habitos");break;}
+    case "habits-list":
+      reply(S.habits.length?("Hábitos de hoje: "+S.habits.map(function(x){
+        return x.text+(x.doneOn===todayKey()?" (feito)":" (falta)");}).join("; ")+".")
+        :"Sem hábitos ainda. Fala “adiciona hábito estudar”, por exemplo.");
+      scrollToSection("habitos");break;
+    case "timer":
+      startTimer(it.seconds);
+      reply("Timer de "+it.label+" rodando, Kleiton. Te aviso no fim (se a voz estiver ligada).");
+      scrollToSection("timer");break;
+    case "timer-invalid":reply(it.message);scrollToSection("timer");break;
+    case "timer-negated":
+      reply("Beleza, Kleiton — não iniciei timer nenhum. Quando quiser, fala “timer de 25 minutos”.");
+      scrollToSection("timer");break;
+    case "timer-remaining":
+      if(timer.interval)reply("Faltam "+formatDurationLabel(timer.left)+" pro timer acabar, Kleiton.");
+      else reply("Não tem timer rodando agora, Kleiton. Fala “timer de 25 minutos” pra iniciar um.");
+      scrollToSection("timer");break;
+    case "timer-stop":stopTimer();timer.left=timer.total;renderTimer();reply("Timer parado.");scrollToSection("timer");break;
+    default:
+      reply("Não entendi esse comando, Kleiton — eu só sei os comandos da lista (digita “ajuda”). Pra conversar de verdade, buscar vaga ou resolver coisa nova, é com o Creitin.");
+      scrollToSection("conversa");
+  }
+}
+$("cmdForm").addEventListener("submit",function(ev){
+  ev.preventDefault();var v=$("cmdInput").value;$("cmdInput").value="";runCommand(v);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"),function(b){
+  b.addEventListener("click",function(){runCommand(b.getAttribute("data-cmd"));});
+});
+
+/* ---------- Formulários rápidos ---------- */
+$("taskForm").addEventListener("submit",function(ev){ev.preventDefault();
+  var v=$("taskInput").value.trim();if(!v)return;$("taskInput").value="";
+  S.tasks.unshift({id:uid(),text:v.slice(0,300),done:false});save();renderTasks();});
+$("habitForm").addEventListener("submit",function(ev){ev.preventDefault();
+  var v=$("habitInput").value.trim();if(!v)return;$("habitInput").value="";
+  S.habits.push({id:uid(),text:v.slice(0,200),doneOn:""});save();renderHabits();});
+$("noteForm").addEventListener("submit",function(ev){ev.preventDefault();
+  var v=$("noteInput").value.trim();if(!v)return;$("noteInput").value="";
+  S.notes.unshift({id:uid(),text:v.slice(0,500)});save();renderNotes();});
+$("remForm").addEventListener("submit",function(ev){ev.preventDefault();
+  var v=$("remText").value.trim(),w=$("remWhen").value;
+  if(!v||!w){$("remFormState").textContent="⚠️ Preenche o texto e a data/hora do lembrete, Kleiton.";return;}
+  if(($("remWhen").validity&&$("remWhen").validity.badInput)||!isValidDateTime(w)){
+    $("remFormState").textContent="⚠️ Essa data/hora não existe no calendário, Kleiton. Corrija — não agendei nada.";return;}
+  var when=new Date(w);
+  if(when<=new Date()){
+    $("remFormState").textContent="⚠️ Esse horário já passou, Kleiton ("+pad(when.getDate())+"/"+pad(when.getMonth()+1)+" às "+pad(when.getHours())+":"+pad(when.getMinutes())+"). Não agendei — escolha um horário no futuro.";
+    reply("Esse horário já passou, Kleiton. Não agendei o lembrete — escolha um horário no futuro.");
+    return;
+  }
+  $("remFormState").textContent="";
+  S.reminders.push({id:uid(),text:v.slice(0,300),when:when.toISOString(),fired:false});
+  $("remText").value="";$("remWhen").value="";save();renderReminders();
+  reply("Lembrete agendado: "+v+", "+pad(when.getDate())+"/"+pad(when.getMonth()+1)+" às "+pad(when.getHours())+":"+pad(when.getMinutes())+".");});
+
+/* ---------- Voz: seletor / liga-desliga ---------- */
+$("voiceSelect").addEventListener("change",function(){
+  var uri=this.value;
+  chosenVoice=voices.filter(function(v){return (v.voiceURI||v.name)===uri;})[0]||chosenVoice;
+  S.voiceURI=uri;save();loadVoices();
+  speak("Fala, Kleiton. Sou o Mimo, aqui neste aparelho. Essa é a minha voz agora, com calma e pausa entre as frases.",true);
+});
+$("testVoice").addEventListener("click",function(){
+  speak("Fala, Kleiton. Sou o Mimo, sua central aqui no aparelho. Eu falo com calma, frase por frase. Se essa voz soar robô, ouve a amostra de outra voz na lista.",true);
+});
+function renderVoiceToggle(){
+  var b=$("voiceToggle");
+  b.textContent=S.voiceOn?"🔊 Voz ligada":"🔇 Voz desligada";
+  b.setAttribute("aria-pressed",S.voiceOn?"true":"false");
+}
+$("voiceToggle").addEventListener("click",function(){
+  S.voiceOn=!S.voiceOn;save();renderVoiceToggle();
+  if(!S.voiceOn)stopSpeaking();
+  addMsg("mimo",S.voiceOn?"Voz ligada.":"Voz desligada — respondo só escrito.");
+});
+renderVoiceToggle();
+$("stopSpeak").addEventListener("click",function(){stopSpeaking();});
+
+/* ---------- Reconhecimento de voz ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var recog=null,recogActive=false,wakeOn=false,awaitingCommand=false,awaitingTimer=null,lastMode="tap",wakeRestartTimer=null;
+function setAwaiting(on){
+  awaitingCommand=on;
+  if(awaitingTimer){clearTimeout(awaitingTimer);awaitingTimer=null;}
+  if(on)awaitingTimer=setTimeout(function(){
+    awaitingCommand=false;awaitingTimer=null;
+    if(wakeOn)setMicState("Escuta ligada: fala “Ei, Mimo” ou “Mimo, ok” (página aberta). O tempo do comando anterior acabou.");
+  },15000);
+}
+var ERRORS={
+  "not-allowed":{title:"Microfone bloqueado",
+    text:"O navegador não deixou o Mimo usar o microfone. Sem essa permissão, voz não funciona — mas os comandos por texto funcionam igual.",
+    steps:["No Chrome do celular: toque no cadeado (ou nos três pontinhos) na barra de endereço → Permissões → Microfone → Permitir.",
+           "Se não aparecer: Configurações do Android → Apps → Chrome → Permissões → Microfone → Permitir.",
+           "No PC: clique no cadeado ao lado do endereço → Microfone → Permitir. No Windows, confira Configurações → Privacidade → Microfone.",
+           "Depois toque em “Tentar de novo”. Se ainda bloquear, tire um print da tela e mande pro Creitin."]},
+  "service-not-allowed":{title:"Serviço de voz bloqueado",
+    text:"O navegador bloqueou o serviço de reconhecimento de voz neste aparelho.",
+    steps:["Abra o Mimo no Chrome (não dentro de outro app).",
+           "Confira a permissão de microfone do Chrome nas configurações do Android.",
+           "Use os comandos por texto enquanto isso — funcionam igual."]},
+  "audio-capture":{title:"Nenhum microfone encontrado",
+    text:"O aparelho não achou microfone pra usar, ou outro app está ocupando ele.",
+    steps:["Feche outros apps que usam microfone (chamada, gravador).",
+           "Se estiver de fone, teste sem o fone.",
+           "Toque em “Tentar de novo”."]},
+  "network":{title:"Reconhecimento de voz sem internet",
+    text:"No Chrome, transformar voz em texto usa um serviço online do navegador (o áudio da fala pode ir pra esse serviço). Sem internet, a voz falha — o resto do Mimo é offline e continua funcionando.",
+    steps:["Conecte no Wi-Fi ou dados móveis e tente de novo.",
+           "Ou use os comandos por texto, que não precisam de internet."]},
+  "no-speech":{title:"Não ouvi nada",
+    text:"O microfone abriu, mas não chegou fala nenhuma. (O modo silencioso do celular não impede o microfone — ele só abaixa o som das respostas.)",
+    steps:["Fale perto do celular, logo depois de tocar no botão.",
+           "Confira se a capinha ou o dedo não estão tampando o microfone.",
+           "Use “Testar microfone” pra ver o que ele ouve."]},
+  "language-not-supported":{title:"O serviço de voz não aceitou português aqui",
+    text:"O serviço de reconhecimento deste navegador recusou o português (Brasil) neste aparelho. Isso é limite do navegador/serviço, não do comando que você falou.",
+    steps:["Teste no Chrome atualizado.","Use os comandos por texto — mesmos comandos."]},
+  "no-recognition":{title:"Este navegador não reconhece voz",
+    text:"Este navegador não tem reconhecimento de voz (comum em navegador dentro de outro app, tipo abrir o arquivo dentro do WhatsApp). Não é problema do português — é o navegador que não oferece o recurso aqui.",
+    steps:["Abra o arquivo mimo-v2.html no Chrome do celular ou do PC.",
+           "Aqui mesmo, os comandos por texto funcionam igual."]},
+  "aborted":{title:"Escuta interrompida",
+    text:"A escuta foi interrompida (outra aba, ligação ou o sistema).",
+    steps:["Toque no botão do microfone pra falar de novo."]}
+};
+function showMicError(code){
+  var e=ERRORS[code]||{title:"Erro no microfone ("+code+")",
+    text:"Algo falhou no reconhecimento de voz neste aparelho. Os comandos por texto continuam funcionando igual.",
+    steps:["Toque em “Tentar de novo”.","Se repetir, tire um print desta tela e mande pro Creitin."]};
+  $("micHelpTitle").textContent=e.title;
+  $("micHelpText").textContent=e.text;
+  var ol=$("micHelpSteps");ol.innerHTML="";
+  e.steps.forEach(function(s){ol.appendChild(el("li",null,s));});
+  $("micHelp").classList.add("show");
+  setMicState(e.title+". Veja os passos logo abaixo — ou digite o comando, funciona igual.");
+}
+function hideMicError(){$("micHelp").classList.remove("show");}
+function setListeningUI(on,label){
+  recogActive=on;
+  var b=$("micBtn");
+  b.classList.toggle("live",on);
+  b.textContent=on?"🔴 Ouvindo… toque para parar":(!SR?"🎙 Voz não suportada aqui — digite o comando":"🎙 Toque para falar");
+  b.setAttribute("aria-label",on?"Ouvindo. Toque para parar de ouvir":(!SR?"Voz não suportada neste navegador. Digite o comando na caixa abaixo":"Toque para falar um comando"));
+  setState(on?"listening":"idle");
+  if(label)setMicState(label);
+}
+function stopRecog(){
+  if(wakeRestartTimer){clearTimeout(wakeRestartTimer);wakeRestartTimer=null;}
+  if(recog){try{recog.onend=null;recog.onerror=null;recog.onresult=null;recog.stop();}catch(e){}recog=null;}
+  setListeningUI(false);
+}
+function startRecog(mode){
+  lastMode=mode;
+  if(!SR){
+    showMicError("no-recognition");
+    if(mode==="wake"){wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);}
+    return;
+  }
+  if(!window.isSecureContext&&location.protocol!=="file:"){
+    setMicState("Aviso: microfone só funciona em página segura (https) ou arquivo local. Se bloquear, abra o arquivo direto no Chrome.");
+  }
+  stopRecog();hideMicError();
+  recog=new SR();
+  recog.lang="pt-BR";
+  recog.interimResults=false;
+  recog.maxAlternatives=1;
+  recog.continuous=(mode==="wake");
+  recog.onstart=function(){
+    setListeningUI(true,mode==="wake"?"Escuta ligada: fala “Ei, Mimo” ou “Mimo, ok” (página aberta).":
+      mode==="test"?"Teste de microfone: fala qualquer frase…":"Ouvindo… fala o comando, Kleiton.");
+  };
+  recog.onresult=function(ev){
+    var transcript="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      if(ev.results[i].isFinal)transcript+=(transcript?" ":"")+ev.results[i][0].transcript;
+    }
+    transcript=transcript.trim();if(!transcript)return;
+    if(mode==="test"){
+      stopRecog();
+      setMicState("Teste OK — ouvi: “"+transcript+"”. Microfone e reconhecimento funcionando neste aparelho.");
+      addMsg("mimo","Teste de microfone: ouvi “"+transcript+"”.");
+      return;
+    }
+    if(mode==="wake"){
+      if(awaitingCommand){setAwaiting(false);runCommand(transcript);return;}
+      var w=wakeMatch(transcript);
+      if(w){
+        if(w.command)runCommand(w.command);
+        else{setAwaiting(true);setMicState("Fala, Kleiton — estou ouvindo o comando (uns 15 segundos)…");reply("Fala, Kleiton.");}
+      }
+      return;
+    }
+    stopRecog();
+    runCommand(transcript);
+  };
+  recog.onerror=function(ev){
+    var code=ev.error||"desconhecido";
+    if(mode==="wake"&&(code==="no-speech"||code==="aborted")){
+      recog=null;recogActive=false;
+      if(wakeOn)wakeRestartTimer=setTimeout(function(){if(wakeOn)startRecog("wake");},1200);
+      return;
+    }
+    var wasWake=(mode==="wake");
+    stopRecog();
+    if(code==="not-allowed"||code==="service-not-allowed"||code==="audio-capture"){
+      wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);
+    }
+    showMicError(code);
+    if(wasWake&&wakeOn){wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);}
+  };
+  recog.onend=function(){
+    if(mode==="wake"&&wakeOn&&recog){
+      recog=null;recogActive=false;
+      wakeRestartTimer=setTimeout(function(){if(wakeOn)startRecog("wake");},600);
+    }else if(recog){recog=null;setListeningUI(false);}
+  };
+  try{recog.start();}
+  catch(e){
+    stopRecog();
+    if(mode==="wake"){wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);
+      setMicState("A escuta de ativação tropeçou ao abrir o microfone e foi desligada. Liga o interruptor de novo pra tentar — ou toca no microfone e fala direto.");
+    }else setMicState("Não consegui abrir o microfone agora. Espera um segundo e toca de novo — ou digita o comando.");
+  }
+}
+$("micBtn").addEventListener("click",function(){
+  if(recogActive&&lastMode!=="wake"){stopRecog();setMicState("Parei de ouvir. Toque no microfone pra falar.");return;}
+  if(wakeOn){wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);}
+  startRecog("tap");
+});
+$("stopMic").addEventListener("click",function(){
+  wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);stopRecog();
+  setMicState("Escuta desligada. Nada está sendo ouvido.");
+});
+$("testMic").addEventListener("click",function(){
+  wakeOn=false;$("wakeToggle").checked=false;setAwaiting(false);
+  startRecog("test");
+});
+$("micRetry").addEventListener("click",function(){hideMicError();startRecog(lastMode==="wake"?"tap":lastMode);});
+$("wakeToggle").addEventListener("change",function(){
+  if(this.checked){
+    wakeOn=true;setAwaiting(false);startRecog("wake");
+    if(!SR){wakeOn=false;this.checked=false;}
+  }else{
+    wakeOn=false;setAwaiting(false);stopRecog();
+    setMicState("Escuta de ativação desligada. Toque no microfone quando quiser falar.");
+  }
+});
+if(!SR){
+  setMicState("Este navegador não tem reconhecimento de voz (comum em navegador dentro de outro app). Abra no Chrome pra falar — aqui, os comandos por texto funcionam igual.");
+  setListeningUI(false);
+}
+
+/* ---------- Backup exportar / importar / apagar ---------- */
+function renderAll(){renderTasks();renderHabits();renderReminders();renderNotes();renderJobs();}
+function applyState(candidate){
+  /* só salva depois de renderizar com sucesso; se algo quebrar ou o
+     salvamento falhar, volta pros dados anteriores (rollback) */
+  var prev=S;
+  S=candidate;
+  try{
+    jobFilter="todas";resetJobForm();
+    renderAll();
+    $("waMsg").value=S.waDraft||"";updateWaLink(false);
+    renderVoiceToggle();loadVoices();
+  }catch(e){
+    S=prev;jobFilter="todas";resetJobForm();
+    try{renderAll();$("waMsg").value=S.waDraft||"";updateWaLink(false);renderVoiceToggle();loadVoices();}catch(e2){}
+    return false;
+  }
+  if(!save()){
+    S=prev;jobFilter="todas";resetJobForm();
+    try{renderAll();$("waMsg").value=S.waDraft||"";updateWaLink(false);renderVoiceToggle();loadVoices();}catch(e3){}
+    return false;
+  }
+  return true;
+}
+$("exportBtn").addEventListener("click",function(){
+ try{
+  var envelope={app:"mimo",schemaVersion:2,exportedAt:new Date().toISOString(),data:S};
+  var blob=new Blob([JSON.stringify(envelope,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="mimo-v2-backup-"+todayKey()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  $("backupState").textContent="Backup baixado. Guarde o arquivo — é ele que restaura suas tarefas, vagas e notas em outro aparelho.";
+ }catch(e){
+  $("backupState").textContent="⚠️ Não consegui baixar o backup neste navegador, Kleiton — nada foi baixado. Tenta abrir o Mimo no Chrome e exportar de novo.";
+ }
+});
+$("importFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var parsed;
+    try{parsed=JSON.parse(String(reader.result));}
+    catch(e){
+      $("backupState").textContent="Esse arquivo não é um backup válido do Mimo (nem consegui ler o conteúdo). Nada foi alterado.";
+      return;
+    }
+    var v=validateImport(parsed);
+    if(!v.ok){
+      $("backupState").textContent=v.error+" Nada foi alterado.";
+      return;
+    }
+    var cand=v.state;
+    var resumo=plural(cand.jobs.length,"candidatura","candidaturas")+", "+
+      plural(cand.tasks.length,"tarefa","tarefas")+", "+
+      plural(cand.notes.length,"nota","notas")+", "+
+      plural(cand.reminders.length,"lembrete","lembretes")+".";
+    if(!confirm("Importar este backup? Ele SUBSTITUI os dados atuais deste aparelho (tarefas, vagas, notas, lembretes, hábitos) pelos do arquivo:\n\n"+resumo+"\n\nSem um backup dos dados atuais, não tem volta. Continuar?")){
+      $("backupState").textContent="Importação cancelada por você. Nada foi alterado.";
+      return;
+    }
+    if(!applyState(cand)){
+      $("backupState").textContent="Não consegui aplicar esse backup neste aparelho (erro ao mostrar ou ao salvar). Seus dados anteriores foram mantidos.";
+      return;
+    }
+    var extra="";
+    if(v.dropped)extra+=" "+plural(v.dropped,"item inválido do arquivo foi descartado","itens inválidos do arquivo foram descartados")+".";
+    if(v.adjusted)extra+=" "+plural(v.adjusted,"item foi ajustado","itens foram ajustados")+" (status, data ou identificação).";
+    $("backupState").textContent="Backup importado: "+resumo+extra;
+    reply("Backup importado, Kleiton. Suas coisas estão de volta neste aparelho.");
+  };
+  reader.onerror=function(){
+    $("backupState").textContent="Não consegui ler esse arquivo. Nada foi alterado.";
+  };
+  reader.readAsText(f);
+});
+$("restoreJobsBtn").addEventListener("click",function(){
+  if(!confirm("Restaurar as candidaturas iniciais? Isso substitui a lista atual de candidaturas do painel pelas iniciais (as de dezembro, editáveis). Tarefas, notas e o resto não mudam."))return;
+  var cand=JSON.parse(JSON.stringify(S));
+  cand.jobs=seedJobs();cand.seeded=true;
+  if(applyState(cand)){
+    $("backupState").textContent="Candidaturas iniciais restauradas no painel (editáveis). O resto dos seus dados não mudou.";
+    reply("Candidaturas iniciais de volta no painel, Kleiton.");
+  }else{
+    $("backupState").textContent="Não consegui restaurar agora (erro ao mostrar ou ao salvar). Seus dados anteriores foram mantidos.";
+  }
+});
+$("wipeBtn").addEventListener("click",function(){
+  if(!confirm("Apagar TODOS os dados do Mimo neste aparelho (tarefas, vagas, notas, lembretes, hábitos e rascunho)? As listas ficam vazias de verdade. Sem backup, não volta."))return;
+  var cand=emptyState();
+  if(applyState(cand)){
+    try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+      if(k&&k.indexOf(STORE_KEY+"-corrompido-")===0)localStorage.removeItem(k);}}catch(e){}
+    $("backupState").textContent="Todos os dados apagados deste aparelho — listas vazias. As candidaturas iniciais só voltam se você tocar em “Restaurar candidaturas iniciais”.";
+    reply("Apaguei tudo deste aparelho, Kleiton. Listas vazias, painel limpo.");
+  }else{
+    $("backupState").textContent="Não consegui apagar agora (erro ao salvar neste aparelho). Seus dados anteriores foram mantidos — veja o aviso no topo da tela.";
+  }
+});
+
+/* ---------- Início ---------- */
+renderAll();
+if(loadWarningText){
+  var lw=$("loadWarning");lw.textContent=loadWarningText;lw.classList.add("show");
+}
+if(pendingSaveAfterRender)save();
+addMsg("mimo","Fala, Kleiton. Sou o Mimo v2: sua central offline neste aparelho — tarefas, vagas, lembretes, timer e rascunho de WhatsApp. Não substituo o Creitin e não contorno limite nenhum. Toca no microfone, digita um comando ou pede “resumo do dia”.");
+</script>
+</body>
+</html>
